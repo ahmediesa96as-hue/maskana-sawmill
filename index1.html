@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منشرة مسكنة الحديثة - نظام المحاسبة والغرانيت</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Cairo', sans-serif; background-color: #f1f5f9; color: #0f172a; }
+    .tab-btn.active { background-color: #0f172a; color: #ffffff; }
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area { position: absolute; left: 0; top: 0; width: 100%; background: #fff; padding: 16px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- الهيدر الرئيسي -->
+  <header class="bg-slate-900 text-white shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">منشرة مسكنة الحديثة</h1>
+        <p class="text-slate-300 text-sm">نظام المحاسبة، حاسبة المجالي والغرانيت، والأرباح | هاتف: <span dir="ltr" class="font-bold text-amber-400">0988130163</span></p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+        <div class="bg-slate-800 border border-slate-700 px-3 py-2 rounded-lg">
+          <span class="text-slate-400">رصيد الصندوق (دولار):</span>
+          <span id="hdr-usd" class="font-bold text-emerald-400 mr-1">0.00 $</span>
+        </div>
+        <div class="bg-slate-800 border border-slate-700 px-3 py-2 rounded-lg">
+          <span class="text-slate-400">رصيد الصندوق (سوري):</span>
+          <span id="hdr-syp" class="font-bold text-sky-400 mr-1">0 ل.س</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط التنقل -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-20 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex overflow-x-auto gap-2">
+      <button onclick="showTab('dashboard')" id="btn-dashboard" class="tab-btn active px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition">الرئيسية والمحول</button>
+      <button onclick="showTab('inventory')" id="btn-inventory" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">البضاعة والربح (جملة/مبيع)</button>
+      <button onclick="showTab('sink')" id="btn-sink" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">حاسبة المجالي والفاتورة</button>
+      <button onclick="showTab('cash')" id="btn-cash" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الصندوق والنقد والذمم</button>
+      <button onclick="showTab('backup')" id="btn-backup" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">النسخ الاحتياطي</button>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- 1. الرئيسية + محول العملة -->
+    <section id="tab-dashboard" class="tab-content space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-sm text-slate-500">رصيد الصندوق (دولار)</p>
+          <p id="dash-usd" class="text-2xl font-extrabold text-emerald-600 mt-1">0.00 $</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-sm text-slate-500">رصيد الصندوق (سوري)</p>
+          <p id="dash-syp" class="text-2xl font-extrabold text-sky-600 mt-1">0 ل.س</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-sm text-slate-500">إجمالي أرباح البضاعة (دولار)</p>
+          <p id="dash-profit-usd" class="text-2xl font-extrabold text-amber-600 mt-1">0.00 $</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-sm text-slate-500">عدد عمليات البضاعة/المخزون</p>
+          <p id="dash-inv-count" class="text-2xl font-extrabold text-slate-800 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- أداة تحويل العملة -->
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+        <h2 class="text-lg font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+          <span>تحويل العملة (دولار ↔ ليرة سورية)</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">اتجاه التحويل</label>
+            <select id="conv-dir" onchange="calcConversion()" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-slate-50 focus:ring-2 focus:ring-slate-900">
+              <option value="usd_to_syp">من دولار ($) إلى سوري (ل.س)</option>
+              <option value="syp_to_usd">من سوري (ل.س) إلى دولار ($)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">المبلغ المراد تحويله</label>
+            <input type="number" id="conv-amount" oninput="calcConversion()" placeholder="مثال: 100" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-slate-900" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">سعر الصرف لهذه العملية</label>
+            <input type="number" id="conv-rate" oninput="calcConversion()" placeholder="اكتب سعر الصرف" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-slate-900" />
+          </div>
+          <div class="bg-slate-900 text-white rounded-lg p-3 text-center">
+            <p class="text-xs text-slate-300">الناتج النهائي</p>
+            <p id="conv-result" class="text-xl font-extrabold text-amber-400">0</p>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button onclick="recordConversionInCash()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-bold transition">
+            ترحيل عملية التحويل إلى الصندوق (خصم عملة وإضافة الأخرى)
+          </button>
+          <span id="conv-msg" class="text-sm text-emerald-600 font-bold self-center"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. البضاعة وحساب تكلفة المتر في الجملة والربح -->
+    <section id="tab-inventory" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+        <h2 class="text-lg font-extrabold text-slate-800 mb-4">إدخال بضاعة جديدة وحساب تكلفة المتر المربع (جملة vs مبيع)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">اسم الصنف / الغرانيت / الحجر</label>
+            <input type="text" id="inv-name" placeholder="مثال: غرانيت جالاكسي" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">عملة الشراء/البيع</label>
+            <select id="inv-currency" onchange="calcInventoryPreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-slate-50">
+              <option value="USD">دولار ($)</option>
+              <option value="SYP">ليرة سورية (ل.س)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">المساحة الكلية (م²)</label>
+            <input type="number" id="inv-area" oninput="calcInventoryPreview()" placeholder="مثال: 20" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">الإجمالي النهائي للجملة</label>
+            <input type="number" id="inv-total-cost" oninput="calcInventoryPreview()" placeholder="مثال: 1000" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">سعر بيع المتر المربع (م²)</label>
+            <input type="number" id="inv-sell-per-m" oninput="calcInventoryPreview()" placeholder="مثال: 65" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <p class="text-xs text-slate-500">تكلفة المتر المربع (جملة)</p>
+            <p id="prev-cost-m" class="text-lg font-extrabold text-slate-800">0</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+            <p class="text-xs text-emerald-700">الربح في المتر الواحد</p>
+            <p id="prev-profit-m" class="text-lg font-extrabold text-emerald-700">0</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="text-xs text-amber-800">إجمالي الربح المتوقع</p>
+            <p id="prev-total-profit" class="text-lg font-extrabold text-amber-700">0</p>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-3 items-center">
+          <button onclick="addInventoryItem()" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-lg text-sm font-bold">حفظ البضاعة في السجل</button>
+          <span class="text-xs text-slate-500">* يتم حساب تكلفة المتر تلقائياً بقسمة (الإجمالي النهائي ÷ المساحة م²).</span>
+        </div>
+      </div>
+
+      <!-- جدول البضاعة والأرباح -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex justify-between items-center">
+          <h3 class="font-extrabold text-slate-800">سجل البضاعة وتكلفة المتر والأرباح</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="p-3">الصنف</th>
+                <th class="p-3">المساحة (م²)</th>
+                <th class="p-3">إجمالي الجملة</th>
+                <th class="p-3">تكلفة المتر</th>
+                <th class="p-3">سعر بيع المتر</th>
+                <th class="p-3">ربح المتر</th>
+                <th class="p-3">إجمالي الربح</th>
+                <th class="p-3">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="inv-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. حاسبة المجالي والفاتورة الرسمية -->
+    <section id="tab-sink" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 no-print">
+        <h2 class="text-lg font-extrabold text-slate-800 mb-4">حاسبة المجالي وإصدار فاتورة رسمية</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">اسم الزبون</label>
+            <input type="text" id="sink-customer" placeholder="اسم الزبون" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">شكل المجلى</label>
+            <select id="sink-shape" onchange="calcSink()" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-slate-50">
+              <option value="straight">مستقيم (بدون خصم)</option>
+              <option value="L">حرف L (خصم زاوية 65 سم)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">الطول الأول (سم)</label>
+            <input type="number" id="sink-len1" oninput="calcSink()" value="320" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+          <div id="sink-len2-wrap" class="hidden">
+            <label class="block text-sm font-bold text-slate-700 mb-1">الطول الثاني (سم)</label>
+            <input type="number" id="sink-len2" oninput="calcSink()" value="250" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">نوع العملة / الدفع</label>
+            <select id="sink-currency" onchange="calcSink()" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-slate-50">
+              <option value="USD">دولار ($)</option>
+              <option value="SYP">ليرة سورية (ل.س)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">سعر المتر الطولي (م.ط)</label>
+            <input type="number" id="sink-price" oninput="calcSink()" value="100" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">إضافات / مصانعة / نعلة / وقافات</label>
+            <input type="number" id="sink-extras" oninput="calcSink()" value="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">سعر الصرف (اختياري للمعادلة)</label>
+            <input type="number" id="sink-rate" oninput="calcSink()" placeholder="مثال: 14000" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-lg text-sm font-bold">طباعة الفاتورة / حفظ PDF</button>
+          <button onclick="addSinkToCash()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-lg text-sm font-bold">ترحيل الفاتورة كإيراد للصندوق</button>
+        </div>
+      </div>
+
+      <!-- منطقة الطباعة A4 -->
+      <div id="print-area" class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200 max-w-4xl mx-auto">
+        <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">منشرة مسكنة الحديثة</h2>
+            <p class="text-sm text-slate-600 mt-1">أعمال الغرانيت والرخام والحجر الطبيعي</p>
+            <p class="text-sm font-bold text-slate-800 mt-1">هاتف: <span dir="ltr">0988130163</span></p>
+          </div>
+          <div class="text-left text-sm text-slate-600">
+            <p class="font-bold text-slate-900 text-lg">فاتورة مبيعات</p>
+            <p id="inv-date">التاريخ: -</p>
+            <p id="inv-cust-show">الزبون: -</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center mb-6">
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between border-b pb-1">
+              <span class="text-slate-600">الشكل الهندسي:</span>
+              <span id="p-shape" class="font-bold">مستقيم</span>
+            </div>
+            <div class="flex justify-between border-b pb-1">
+              <span class="text-slate-600">الأطوال المدخلة:</span>
+              <span id="p-lens" class="font-bold">320 سم</span>
+            </div>
+            <div class="flex justify-between border-b pb-1">
+              <span class="text-slate-600">الصافي بعد الخصم (م.ط):</span>
+              <span id="p-net-m" class="font-bold">3.20 م.ط</span>
+            </div>
+            <div class="flex justify-between border-b pb-1">
+              <span class="text-slate-600">الإضافات والمصانعة:</span>
+              <span id="p-extras" class="font-bold">0</span>
+            </div>
+            <div class="flex justify-between text-lg font-extrabold text-slate-900 pt-2">
+              <span>الإجمالي النهائي:</span>
+              <span id="p-total" class="text-emerald-700">320.00 $</span>
+            </div>
+            <div id="p-equiv-wrap" class="flex justify-between text-xs text-slate-500 hidden">
+              <span>ما يعادل بالعملة الأخرى (حسب سعر الصرف):</span>
+              <span id="p-equiv" class="font-bold">0</span>
+            </div>
+          </div>
+
+          <!-- الرسمة الهندسية SVG -->
+          <div class="border border-slate-200 rounded-lg p-4 bg-slate-50 flex flex-col items-center justify-center">
+            <p class="text-xs font-bold text-slate-500 mb-2">مخطط المجلى (عرض الطاولة 65 سم)</p>
+            <svg id="sink-svg" width="240" height="140" viewBox="0 0 240 140"></svg>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4 text-xs text-slate-500 text-center">
+          شكراً لتعاملكم مع منشرة مسكنة الحديثة — للاستفسار: <span dir="ltr">0988130163</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. الصندوق والنقد والذمم -->
+    <section id="tab-cash" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+        <h2 class="text-lg font-extrabold text-slate-800 mb-4">تسجيل حركة نقدية (داخل / خارج)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">نوع الحركة</label>
+            <select id="cash-type" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-slate-50">
+              <option value="in">دخل / قبض (+)</option>
+              <option value="out">صرف / دفع (-)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">العملة</label>
+            <select id="cash-currency" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-slate-50">
+              <option value="USD">دولار ($)</option>
+              <option value="SYP">ليرة سورية (ل.س)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">المبلغ</label>
+            <input type="number" id="cash-amount" placeholder="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+          <div class="lg:col-span-2">
+            <label class="block text-sm font-bold text-slate-700 mb-1">البيان / اسم الزبون / المورد / العامل</label>
+            <input type="text" id="cash-note" placeholder="مثال: دفعة من حساب زبون أو أجر عامل" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+        </div>
+        <button onclick="addCashTx()" class="mt-4 bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-lg text-sm font-bold">إضافة الحركة للصندوق</button>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 border-b border-slate-200">
+          <h3 class="font-extrabold text-slate-800">سجل الصندوق (دولار وليرة سورية)</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="p-3">التاريخ</th>
+                <th class="p-3">النوع</th>
+                <th class="p-3">المبلغ</th>
+                <th class="p-3">العملة</th>
+                <th class="p-3">البيان</th>
+                <th class="p-3">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="cash-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. النسخ الاحتياطي -->
+    <section id="tab-backup" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-800">النسخ الاحتياطي ونقل البيانات (JSON)</h2>
+        <p class="text-sm text-slate-600">البيانات تُحفظ محلياً في متصفحك. يمكنك تحميل نسخة احتياطية لحفظها على جهازك أو نقلها بين اللابتوب والآيفون بأمان.</p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="exportData()" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-lg text-sm font-bold">تحميل نسخة احتياطية (JSON)</button>
+          <label class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-lg text-sm font-bold cursor-pointer">
+            استعادة نسخة احتياطية
+            <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+          </label>
+          <button onclick="clearAllData()" class="bg-rose-600 hover:bg-rose-700 text-white px-5 py-2.5 rounded-lg text-sm font-bold">مسح جميع البيانات</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'maskana_sawmill_v2';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      cash: [],
+      inventory: []
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function fmtNum(n, dec = 2) {
+      return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtMoney(amount, currency) {
+      if (currency === 'SYP') return `${Math.round(amount).toLocaleString('en-US')} ل.س`;
+      return `${fmtNum(amount)} $`;
+    }
+
+    function showTab(id) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-slate-900', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      document.getElementById(`tab-${id}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`btn-${id}`);
+      activeBtn.classList.add('active');
+      activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+    }
+
+    // تحويل العملة
+    function calcConversion() {
+      const dir = document.getElementById('conv-dir').value;
+      const amount = parseFloat(document.getElementById('conv-amount').value) || 0;
+      const rate = parseFloat(document.getElementById('conv-rate').value) || 0;
+      const out = document.getElementById('conv-result');
+      if (amount <= 0 || rate <= 0) {
+        out.textContent = '0';
+        return 0;
+      }
+      if (dir === 'usd_to_syp') {
+        const res = amount * rate;
+        out.textContent = fmtMoney(res, 'SYP');
+        return res;
+      } else {
+        const res = amount / rate;
+        out.textContent = fmtMoney(res, 'USD');
+        return res;
+      }
+    }
+
+    function recordConversionInCash() {
+      const dir = document.getElementById('conv-dir').value;
+      const amount = parseFloat(document.getElementById('conv-amount').value) || 0;
+      const rate = parseFloat(document.getElementById('conv-rate').value) || 0;
+      const msg = document.getElementById('conv-msg');
+      if (amount <= 0 || rate <= 0) {
+        msg.textContent = 'أدخل المبلغ وسعر الصرف أولاً.';
+        return;
+      }
+      const date = new Date().toLocaleDateString('ar-SY');
+      if (dir === 'usd_to_syp') {
+        const syp = amount * rate;
+        state.cash.unshift({ id: Date.now() + 1, date, type: 'out', currency: 'USD', amount, note: `تصريف إلى سوري بسعر صرف ${rate}` });
+        state.cash.unshift({ id: Date.now() + 2, date, type: 'in', currency: 'SYP', amount: syp, note: `ناتج تصريف ${amount} $ بسعر ${rate}` });
+      } else {
+        const usd = amount / rate;
+        state.cash.unshift({ id: Date.now() + 1, date, type: 'out', currency: 'SYP', amount, note: `تصريف إلى دولار بسعر صرف ${rate}` });
+        state.cash.unshift({ id: Date.now() + 2, date, type: 'in', currency: 'USD', amount: usd, note: `ناتج تصريف ${amount} ل.س بسعر ${rate}` });
+      }
+      saveState();
+      msg.textContent = 'تم ترحيل عملية التحويل إلى الصندوق بنجاح!';
+      setTimeout(() => msg.textContent = '', 3000);
+    }
+
+    // البضاعة والأرباح
+    function calcInventoryPreview() {
+      const cur = document.getElementById('inv-currency').value;
+      const area = parseFloat(document.getElementById('inv-area').value) || 0;
+      const totalCost = parseFloat(document.getElementById('inv-total-cost').value) || 0;
+      const sellPerM = parseFloat(document.getElementById('inv-sell-per-m').value) || 0;
+
+      const costPerM = area > 0 ? totalCost / area : 0;
+      const profitPerM = (area > 0 && sellPerM > 0) ? sellPerM - costPerM : 0;
+      const totalProfit = profitPerM * area;
+
+      document.getElementById('prev-cost-m').textContent = fmtMoney(costPerM, cur);
+      document.getElementById('prev-profit-m').textContent = fmtMoney(profitPerM, cur);
+      document.getElementById('prev-total-profit').textContent = fmtMoney(totalProfit, cur);
+    }
+
+    function addInventoryItem() {
+      const name = document.getElementById('inv-name').value.trim();
+      const currency = document.getElementById('inv-currency').value;
+      const area = parseFloat(document.getElementById('inv-area').value) || 0;
+      const totalCost = parseFloat(document.getElementById('inv-total-cost').value) || 0;
+      const sellPerM = parseFloat(document.getElementById('inv-sell-per-m').value) || 0;
+
+      if (!name || area <= 0 || totalCost <= 0) {
+        alert('يرجى إدخال اسم الصنف والمساحة والسعر الإجمالي للجملة.');
+        return;
+      }
+
+      const costPerM = totalCost / area;
+      const profitPerM = sellPerM > 0 ? sellPerM - costPerM : 0;
+      const totalProfit = profitPerM * area;
+
+      state.inventory.unshift({
+        id: Date.now(),
+        name,
+        currency,
+        area,
+        totalCost,
+        costPerM,
+        sellPerM,
+        profitPerM,
+        totalProfit
+      });
+
+      document.getElementById('inv-name').value = '';
+      document.getElementById('inv-area').value = '';
+      document.getElementById('inv-total-cost').value = '';
+      document.getElementById('inv-sell-per-m').value = '';
+      calcInventoryPreview();
+      saveState();
+    }
+
+    function deleteInventoryItem(id) {
+      state.inventory = state.inventory.filter(x => x.id !== id);
+      saveState();
+    }
+
+    // حاسبة المجالي والفاتورة
+    function calcSink() {
+      const shape = document.getElementById('sink-shape').value;
+      const len1 = parseFloat(document.getElementById('sink-len1').value) || 0;
+      const len2 = parseFloat(document.getElementById('sink-len2').value) || 0;
+      const cur = document.getElementById('sink-currency').value;
+      const price = parseFloat(document.getElementById('sink-price').value) || 0;
+      const extras = parseFloat(document.getElementById('sink-extras').value) || 0;
+      const rate = parseFloat(document.getElementById('sink-rate').value) || 0;
+      const customer = document.getElementById('sink-customer').value.trim() || '-';
+
+      document.getElementById('sink-len2-wrap').classList.toggle('hidden', shape !== 'L');
+
+      const netCm = shape === 'L' ? Math.max(0, (len1 + len2) - 65) : len1;
+      const netM = netCm / 100;
+      const total = (netM * price) + extras;
+
+      document.getElementById('inv-date').textContent = `التاريخ: ${new Date().toLocaleDateString('ar-SY')}`;
+      document.getElementById('inv-cust-show').textContent = `الزبون: ${customer}`;
+      document.getElementById('p-shape').textContent = shape === 'L' ? 'حرف L (مع خصم زاوية 65 سم)' : 'مستقيم';
+      document.getElementById('p-lens').textContent = shape === 'L' ? `${len1} سم + ${len2} سم` : `${len1} سم`;
+      document.getElementById('p-net-m').textContent = `${netM.toFixed(2)} م.ط`;
+      document.getElementById('p-extras').textContent = fmtMoney(extras, cur);
+      document.getElementById('p-total').textContent = fmtMoney(total, cur);
+
+      const eqWrap = document.getElementById('p-equiv-wrap');
+      if (rate > 0) {
+        eqWrap.classList.remove('hidden');
+        document.getElementById('p-equiv').textContent = cur === 'USD'
+          ? fmtMoney(total * rate, 'SYP')
+          : fmtMoney(total / rate, 'USD');
+      } else {
+        eqWrap.classList.add('hidden');
+      }
+
+      // رسم SVG
+      const svg = document.getElementById('sink-svg');
+      if (shape === 'L') {
+        svg.innerHTML = `
+          <polygon points="30,20 210,20 210,55 65,55 65,120 30,120" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" />
+          <text x="120" y="15" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">${len1} سم</text>
+          <text x="15" y="75" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a" transform="rotate(-90 15,75)">${len2} سم</text>
+          <text x="135" y="42" font-size="10" fill="#334155">عرض 65 سم</text>
+        `;
+      } else {
+        svg.innerHTML = `
+          <rect x="20" y="45" width="200" height="45" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" />
+          <text x="120" y="38" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f172a">${len1} سم</text>
+          <text x="120" y="72" font-size="11" text-anchor="middle" fill="#334155">عرض 65 سم</text>
+        `;
+      }
+      return { total, cur, customer, shape };
+    }
+
+    function addSinkToCash() {
+      const info = calcSink();
+      if (info.total <= 0) return;
+      state.cash.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString('ar-SY'),
+        type: 'in',
+        currency: info.cur,
+        amount: info.total,
+        note: `فاتورة مجلى (${info.shape === 'L' ? 'حرف L' : 'مستقيم'}) - الزبون: ${info.customer}`
+      });
+      saveState();
+      alert('تم ترحيل قيمة الفاتورة إلى الصندوق بنجاح!');
+    }
+
+    // الصندوق
+    function addCashTx() {
+      const type = document.getElementById('cash-type').value;
+      const currency = document.getElementById('cash-currency').value;
+      const amount = parseFloat(document.getElementById('cash-amount').value) || 0;
+      const note = document.getElementById('cash-note').value.trim() || 'حركة نقدية';
+      if (amount <= 0) {
+        alert('أدخل مبلغاً صحيحاً.');
+        return;
+      }
+      state.cash.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString('ar-SY'),
+        type,
+        currency,
+        amount,
+        note
+      });
+      document.getElementById('cash-amount').value = '';
+      document.getElementById('cash-note').value = '';
+      saveState();
+    }
+
+    function deleteCashTx(id) {
+      state.cash = state.cash.filter(x => x.id !== id);
+      saveState();
+    }
+
+    // النسخ الاحتياطي
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `maskana-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.cash) && Array.isArray(parsed.inventory)) {
+            state = parsed;
+            saveState();
+            alert('تمت استعادة النسخة الاحتياطية بنجاح!');
+          }
+        } catch {
+          alert('الملف غير صالح.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllData() {
+      if (confirm('هل أنت متأكد من مسح جميع البيانات؟')) {
+        state = { cash: [], inventory: [] };
+        saveState();
+      }
+    }
+
+    function renderAll() {
+      let usd = 0, syp = 0;
+      state.cash.forEach(tx => {
+        const val = tx.type === 'in' ? tx.amount : -tx.amount;
+        if (tx.currency === 'USD') usd += val;
+        else syp += val;
+      });
+
+      document.getElementById('hdr-usd').textContent = fmtMoney(usd, 'USD');
+      document.getElementById('hdr-syp').textContent = fmtMoney(syp, 'SYP');
+      document.getElementById('dash-usd').textContent = fmtMoney(usd, 'USD');
+      document.getElementById('dash-syp').textContent = fmtMoney(syp, 'SYP');
+
+      const totalProfitUsd = state.inventory
+        .filter(i => i.currency === 'USD')
+        .reduce((acc, i) => acc + (i.totalProfit || 0), 0);
+      document.getElementById('dash-profit-usd').textContent = fmtMoney(totalProfitUsd, 'USD');
+      document.getElementById('dash-inv-count').textContent = state.inventory.length;
+
+      // جدول البضاعة
+      document.getElementById('inv-tbody').innerHTML = state.inventory.map(item => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 font-bold">${item.name}</td>
+          <td class="p-3">${item.area} م²</td>
+          <td class="p-3">${fmtMoney(item.totalCost, item.currency)}</td>
+          <td class="p-3 font-bold text-slate-700">${fmtMoney(item.costPerM, item.currency)}</td>
+          <td class="p-3 font-bold text-sky-700">${fmtMoney(item.sellPerM, item.currency)}</td>
+          <td class="p-3 font-bold text-emerald-600">${fmtMoney(item.profitPerM, item.currency)}</td>
+          <td class="p-3 font-extrabold text-amber-700">${fmtMoney(item.totalProfit, item.currency)}</td>
+          <td class="p-3"><button onclick="deleteInventoryItem(${item.id})" class="text-rose-600 text-xs font-bold">حذف</button></td>
+        </tr>
+      `).join('');
+
+      // جدول الصندوق
+      document.getElementById('cash-tbody').innerHTML = state.cash.map(tx => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 text-slate-500">${tx.date}</td>
+          <td class="p-3"><span class="px-2 py-1 rounded text-xs font-bold ${tx.type === 'in' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${tx.type === 'in' ? 'قبض (+)' : 'صرف (-)'}</span></td>
+          <td class="p-3 font-bold">${fmtMoney(tx.amount, tx.currency)}</td>
+          <td class="p-3">${tx.currency === 'USD' ? 'دولار' : 'سوري'}</td>
+          <td class="p-3">${tx.note}</td>
+          <td class="p-3"><button onclick="deleteCashTx(${tx.id})" class="text-rose-600 text-xs font-bold">حذف</button></td>
+        </tr>
+      `).join('');
+    }
+
+    renderAll();
+    calcSink();
+  </script>
+</body>
+</html>
