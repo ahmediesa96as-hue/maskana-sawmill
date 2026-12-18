@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام محاسبة منشرة مسكنة الحديثة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 7mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print,
+      header,
+      nav,
+      #statusBanner,
+      #modalOverlay {
+        display: none !important;
+      }
+      .max-w-6xl {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      body.print-stone #sec0,
+      body.print-stone #stoneInvoiceCard {
+        display: block !important;
+      }
+      body.print-stone #sec0 > div:not(#stoneInvoiceCard),
+      body.print-stone #sec1,
+      body.print-stone #sec2,
+      body.print-stone #sec3,
+      body.print-stone #sec4,
+      body.print-stone #sec5 {
+        display: none !important;
+      }
+      body.print-sink #sec1,
+      body.print-sink #sinkInvoiceCard {
+        display: block !important;
+      }
+      body.print-sink #sec1 > div:not(#sinkInvoiceCard),
+      body.print-sink #sec0,
+      body.print-sink #sec2,
+      body.print-sink #sec3,
+      body.print-sink #sec4,
+      body.print-sink #sec5 {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        border-radius: 8px !important;
+        padding: 10px 12px !important;
+        margin: 0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .print-card * {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .print-card h2 {
+        font-size: 13px !important;
+        padding-bottom: 4px !important;
+        margin-bottom: 6px !important;
+      }
+      .print-card h3 {
+        font-size: 14px !important;
+      }
+      .print-card table th,
+      .print-card table td {
+        padding: 3px 6px !important;
+        font-size: 11px !important;
+        line-height: 1.25 !important;
+      }
+      .print-header-box {
+        padding: 7px 10px !important;
+        margin-bottom: 7px !important;
+        border-bottom-width: 2px !important;
+      }
+      .print-meta-grid {
+        padding: 6px 8px !important;
+        margin-bottom: 6px !important;
+        gap: 6px !important;
+        font-size: 11px !important;
+      }
+      .print-diagram-box {
+        padding: 5px 8px !important;
+        margin-bottom: 6px !important;
+      }
+      .print-diagram-box svg {
+        max-height: 118px !important;
+        width: auto !important;
+        max-width: 100% !important;
+      }
+      .print-summary-box {
+        padding: 6px 8px !important;
+        margin-top: 6px !important;
+        margin-bottom: 6px !important;
+        gap: 6px !important;
+        font-size: 11px !important;
+      }
+      .print-total-bar {
+        padding: 7px 10px !important;
+        margin-top: 6px !important;
+      }
+      .print-total-bar span {
+        font-size: 12px !important;
+      }
+      .print-total-bar strong {
+        font-size: 15px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen selection:bg-amber-200 selection:text-slate-900 print-stone">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ترويسة التطبيق الرئيسية -->
+    <header class="no-print bg-[#1e293b] text-white rounded-2xl p-4 sm:p-5 shadow-md mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-amber-400">
+            منشرة مسكنة الحديثة - النظام المحاسبي المتكامل
+          </h1>
+          <p class="text-xs text-slate-300 mt-0.5">
+            للاستفسار: <span dir="ltr" class="font-bold text-white">0988130163</span> • حاسبة الحجر • حاسبة المجالي • الصندوق • الزبائن والموردون
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="gmailSyncBadge" class="text-xs bg-slate-800 border border-slate-600 text-slate-300 px-3 py-1 rounded-full font-semibold">
+            جيميل: غير مرتبط
+          </span>
+          <span class="text-xs bg-slate-800 border border-slate-600 text-emerald-300 px-3 py-1 rounded-full font-bold">
+            دولار: <strong id="headerCashBalanceUSD">$0.00</strong>
+          </span>
+          <span class="text-xs bg-slate-800 border border-slate-600 text-sky-300 px-3 py-1 rounded-full font-bold">
+            سوري: <strong id="headerCashBalanceSYP">0 ل.س</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- شريط التنقل بين التبويبات الستة -->
+      <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <button type="button" id="tabBtn0" class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-[#d97706] text-white shadow-sm">
+          1. حاسبة الحجر
+        </button>
+        <button type="button" id="tabBtn1" class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-slate-700 hover:bg-slate-600 text-slate-100">
+          2. حاسبة المجالي
+        </button>
+        <button type="button" id="tabBtn2" class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-slate-700 hover:bg-slate-600 text-slate-100">
+          3. الصندوق والنقد
+        </button>
+        <button type="button" id="tabBtn3" class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-slate-700 hover:bg-slate-600 text-slate-100">
+          4. فواتير الزبائن
+        </button>
+        <button type="button" id="tabBtn4" class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-slate-700 hover:bg-slate-600 text-slate-100">
+          5. البضاعة الداخلة
+        </button>
+        <button type="button" id="tabBtn5" class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-slate-700 hover:bg-slate-600 text-slate-100">
+          6. الأسعار وجيميل
+        </button>
+      </nav>
+    </header>
+
+    <!-- صندوق الإشعارات -->
+    <div id="statusBanner" role="status" class="hidden mb-4 rounded-xl px-4 py-3 text-sm font-semibold border transition-all"></div>
+
+    <!-- ===================================================================== -->
+    <!-- التبويب 1 (sec0): حاسبة الحجر والمترية                                -->
+    <!-- ===================================================================== -->
+    <section id="sec0" class="space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-4 border-b border-slate-100">
+          <h2 class="text-base font-bold text-[#1e293b]">1. إضافة قياس حجر إلى الفاتورة</h2>
+          <div class="flex items-center gap-2">
+            <span id="stoneEditBadge" class="hidden text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg font-bold">
+              وضع تعديل السطر
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3.5 mb-3.5">
+          <div>
+            <label for="stonePresetSel" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+              نوع الحجر (اختيار سريع)
+            </label>
+            <select id="stonePresetSel" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]"></select>
+          </div>
+          <div>
+            <label for="stoneItemName" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+              البيان / اسم الصنف
+            </label>
+            <input type="text" id="stoneItemName" placeholder="مثال: حجر أبيض تلبيس 30×60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="selStoneWork" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+              مصانعة الحجر (خانة مستقلة)
+            </label>
+            <select id="selStoneWork" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-amber-50/60 text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]"></select>
+          </div>
+          <div>
+            <label for="stoneCurrency" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+              عملة الفاتورة
+            </label>
+            <select id="stoneCurrency" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+              <option value="USD">دولار ($)</option>
+              <option value="SYP">ليرة سورية (ل.س)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 mb-4">
+          <div class="col-span-2 sm:col-span-1">
+            <label for="stoneUnitType" class="block text-xs font-bold text-slate-700 mb-1.5">نوع القياس</label>
+            <select id="stoneUnitType" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+              <option value="sqm">متر مربع (م²)</option>
+              <option value="lm">متر طولي (م.ط)</option>
+            </select>
+          </div>
+          <div>
+            <label for="stoneQty" class="block text-xs font-bold text-slate-700 mb-1.5">العدد (قطعة)</label>
+            <input type="number" id="stoneQty" value="1" min="1" step="1" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="stoneLength" class="block text-xs font-bold text-slate-700 mb-1.5">الطول (سم)</label>
+            <input type="number" id="stoneLength" value="60" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div id="stoneWidthWrap">
+            <label for="stoneWidth" class="block text-xs font-bold text-slate-700 mb-1.5">العرض (سم)</label>
+            <input type="number" id="stoneWidth" value="30" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="stonePrice" class="block text-xs font-bold text-slate-700 mb-1.5">سعر الحجر</label>
+            <input type="number" id="stonePrice" value="18" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="stoneWorkPrice" class="block text-xs font-bold text-slate-700 mb-1.5">مصانعة إضافية</label>
+            <input type="number" id="stoneWorkPrice" value="0" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+          <div class="text-xs sm:text-sm text-slate-700">
+            معاينة السطر:
+            <strong id="stoneLinePreviewQty" class="text-[#d97706] font-extrabold mx-1">0.180 م²</strong>
+            | حجر + مصانعة =
+            <strong id="stoneLinePreviewTot" class="text-slate-900 font-extrabold mx-1">$3.24</strong>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnCancelStoneEdit" class="hidden px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+              إلغاء التعديل
+            </button>
+            <button type="button" id="btnAddStoneRow" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer shadow-sm">
+              + إضافة السطر للفاتورة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقة فاتورة الحجر التفصيلية -->
+      <div id="stoneInvoiceCard" class="print-card bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="print-header-box bg-[#1e293b] text-white rounded-xl p-3.5 mb-3 flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#d97706]">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-400">منشرة مسكنة الحديثة</h3>
+            <p class="text-[11px] text-slate-300">لتجارة وتفصيل الحجر الطبيعي والغرانيت</p>
+          </div>
+          <div class="text-left">
+            <span class="text-[11px] text-slate-300 block">للاستفسار والطلب:</span>
+            <strong dir="ltr" class="text-sm sm:text-base font-extrabold text-white tracking-wider">0988130163</strong>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3 border-b border-slate-100">
+          <h2 class="text-sm sm:text-base font-bold text-[#1e293b]">فاتورة مبيعات حجر تفصيلية</h2>
+          <div class="no-print flex flex-wrap items-center gap-2">
+            <button type="button" id="btnSaveStoneToLedger" class="px-3.5 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer shadow-sm">
+              حفظ الفاتورة + ترحيل الدفعة للصندوق
+            </button>
+            <button type="button" id="btnCopyStoneInv" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer shadow-sm">
+              نسخ نص الفاتورة
+            </button>
+            <button type="button" id="btnPrintStoneInv" class="px-3.5 py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer shadow-sm">
+              طباعة ورقة واحدة (PDF)
+            </button>
+          </div>
+        </div>
+
+        <div class="no-print grid grid-cols-1 sm:grid-cols-5 gap-3 mb-4 bg-amber-50/50 border border-amber-200/70 rounded-xl p-3.5">
+          <div>
+            <label for="stCustName" class="block text-xs font-bold text-slate-700 mb-1">اسم الزبون</label>
+            <input type="text" id="stCustName" placeholder="مثال: أبو أحمد" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="stCustPhone" class="block text-xs font-bold text-slate-700 mb-1">رقم هاتف الزبون</label>
+            <input type="text" id="stCustPhone" placeholder="09xxxxxxxx" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="stInvDate" class="block text-xs font-bold text-slate-700 mb-1">التاريخ</label>
+            <input type="date" id="stInvDate" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="stInvNo" class="block text-xs font-bold text-slate-700 mb-1">رقم الفاتورة</label>
+            <input type="text" id="stInvNo" value="ST-1001" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="stPaidFirst" class="block text-xs font-bold text-slate-700 mb-1">الدفعة المقدمة</label>
+            <input type="number" id="stPaidFirst" value="0" min="0" step="any" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-green-700 focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+        </div>
+
+        <div class="print-meta-grid grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 border border-slate-200/80 rounded-xl p-3 mb-3 text-xs">
+          <div><span class="text-slate-500 font-semibold">رقم الفاتورة:</span> <strong id="stMetaNo" class="text-slate-900 font-extrabold mr-1">ST-1001</strong></div>
+          <div><span class="text-slate-500 font-semibold">التاريخ:</span> <strong id="stMetaDate" class="text-slate-900 font-extrabold mr-1">-</strong></div>
+          <div><span class="text-slate-500 font-semibold">الزبون:</span> <strong id="stMetaCust" class="text-slate-900 font-extrabold mr-1">زبون نقدي</strong></div>
+          <div><span class="text-slate-500 font-semibold">هاتف الزبون:</span> <strong id="stMetaPhone" class="text-slate-900 font-extrabold mr-1">-</strong></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 bg-slate-50/70">
+                <th class="py-2 px-2 text-right font-bold">#</th>
+                <th class="py-2 px-2 text-right font-bold">البيان / الصنف</th>
+                <th class="py-2 px-2 text-right font-bold">القياسات (سم)</th>
+                <th class="py-2 px-2 text-right font-bold">العدد</th>
+                <th class="py-2 px-2 text-right font-bold">الكمية</th>
+                <th class="py-2 px-2 text-right font-bold">سعر الحجر</th>
+                <th class="py-2 px-2 text-right font-bold">المصانعة</th>
+                <th class="py-2 px-2 text-left font-bold">الإجمالي</th>
+                <th class="no-print py-2 px-2 text-left font-bold">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="stoneRowsBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div class="print-summary-box mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs">
+          <div><span class="text-slate-500 font-semibold">إجمالي المربع:</span> <strong id="stSumSqm" class="text-slate-900 font-extrabold mr-1">0.000 م²</strong></div>
+          <div><span class="text-slate-500 font-semibold">إجمالي الطولي:</span> <strong id="stSumLm" class="text-slate-900 font-extrabold mr-1">0.000 م.ط</strong></div>
+          <div><span class="text-slate-500 font-semibold">المدفوع:</span> <strong id="stSumPaid" class="text-green-600 font-extrabold mr-1">$0.00</strong></div>
+          <div><span class="text-slate-500 font-semibold">المتبقي:</span> <strong id="stSumRem" class="text-red-600 font-extrabold mr-1">$0.00</strong></div>
+        </div>
+
+        <div class="print-total-bar mt-2.5 bg-[#1e293b] text-white rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <span class="text-sm font-bold">الإجمالي الكلي لفاتورة الحجر:</span>
+          <div class="flex items-center gap-3">
+            <button type="button" id="btnClearStoneRows" class="no-print px-3 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
+              تفريغ الأسطر
+            </button>
+            <strong id="stGrandTot" class="text-lg sm:text-xl font-extrabold text-amber-400">$0.00</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- التبويب 2 (sec1): حاسبة مجالي الغرانيت                                -->
+    <!-- ===================================================================== -->
+    <section id="sec1" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-4 border-b border-slate-100 flex items-center justify-between">
+          <span>1. شكل المجلى والقياسات (سم)</span>
+          <span class="text-xs font-medium text-slate-500">عرض الطاولة الثابت: 65 سم</span>
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+          <button type="button" id="btnShapeL" class="p-3 rounded-xl border-2 text-sm font-bold transition-all cursor-pointer text-right border-[#d97706] bg-amber-50/80 text-amber-900">
+            حرف L (يخصم 65 سم من صافي الطول)
+          </button>
+          <button type="button" id="btnShapeI" class="p-3 rounded-xl border-2 text-sm font-bold transition-all cursor-pointer text-right border-slate-200 bg-white hover:border-slate-300 text-slate-700">
+            مستقيم (بدون خصم)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-4">
+          <div>
+            <label id="lblLen1" for="len1" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">طول الضلع الأول (سم)</label>
+            <input type="number" id="len1" value="320" min="0" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div id="wrapLen2">
+            <label for="len2" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">طول الضلع الثاني (سم)</label>
+            <input type="number" id="len2" value="250" min="0" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="sinkCurrency" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">عملة المجلى</label>
+            <select id="sinkCurrency" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+              <option value="USD">دولار ($)</option>
+              <option value="SYP">ليرة سورية (ل.س)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="selGranite" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">نوع الغرانيت</label>
+            <select id="selGranite" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]"></select>
+          </div>
+          <div>
+            <label for="selWork" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">مصانعة الطاولة (-120 سم)</label>
+            <select id="selWork" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-4 border-b border-slate-100">2. القطع الملحقة والإضافات</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-3.5">
+          <div>
+            <label for="selSkirt" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">النعلة (كامل الطول)</label>
+            <select id="selSkirt" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+              <option value="10">10 سم رسم (4$/م)</option>
+              <option value="6">6 سم حف (2$/م)</option>
+              <option value="0">بدون نعلة</option>
+            </select>
+          </div>
+          <div>
+            <label for="selWall" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">نعلة حائط (65 سم)</label>
+            <select id="selWall" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+              <option value="0">لا يوجد</option>
+              <option value="1">طرف واحد (+65 سم)</option>
+              <option value="2">طرفين (+130 سم)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+          <div>
+            <label for="inpStands" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">الوقافات (كل 85 سم = 7)</label>
+            <input type="number" id="inpStands" min="0" step="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="inpLegs" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">القوائم (100×65 | 3/م عرضي)</label>
+            <input type="number" id="inpLegs" value="0" min="0" step="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+        </div>
+
+        <div class="space-y-2.5 mb-4">
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/90 cursor-pointer hover:bg-slate-100/70 transition">
+            <input type="checkbox" id="chkBase" checked class="w-4 h-4 accent-[#d97706] rounded cursor-pointer shrink-0" />
+            <span class="text-xs sm:text-sm font-semibold text-slate-800">طبة (10 سم، 2/م) + مرايا (7 سم بدون مصانعة) [الطول - 110 سم]</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/90 cursor-pointer hover:bg-slate-100/70 transition">
+            <input type="checkbox" id="chkCut" checked class="w-4 h-4 accent-[#d97706] rounded cursor-pointer shrink-0" />
+            <span class="text-xs sm:text-sm font-semibold text-slate-800">فتحة جرن المغسلة (+10)</span>
+          </label>
+          <div class="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/90">
+            <label class="flex items-center gap-3 cursor-pointer m-0">
+              <input type="checkbox" id="chkSink" class="w-4 h-4 accent-[#d97706] rounded cursor-pointer shrink-0" />
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">إضافة جرن مغسلة</span>
+            </label>
+            <input type="number" id="inpSinkPrice" value="0" min="0" step="any" class="w-28 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">إضافات أخرى للمجلى (رفوف، ثقب خلاط، إكسسوارات)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_130px_auto] gap-2">
+            <input type="text" id="exName" placeholder="البيان (مثال: رفوف)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+            <input type="number" id="exPrice" placeholder="السعر" min="0" step="any" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+            <button type="button" id="btnAddEx" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-bold text-sm transition cursor-pointer shadow-sm">+ إضافة</button>
+          </div>
+          <div id="exList" class="mt-2.5 space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- بطاقة فاتورة المجلى -->
+      <div id="sinkInvoiceCard" class="print-card bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="print-header-box bg-[#1e293b] text-white rounded-xl p-3.5 mb-3 flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#d97706]">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-400">منشرة مسكنة الحديثة</h3>
+            <p class="text-[11px] text-slate-300">تفصيل مجالي الغرانيت والرخام والواجهات الحجرية</p>
+          </div>
+          <div class="text-left">
+            <span class="text-[11px] text-slate-300 block">للاستفسار والطلب:</span>
+            <strong dir="ltr" class="text-sm sm:text-base font-extrabold text-white tracking-wider">0988130163</strong>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3 border-b border-slate-100">
+          <h2 class="text-sm sm:text-base font-bold text-[#1e293b]">فاتورة مجلى غرانيت تفصيلية</h2>
+          <div class="no-print flex flex-wrap items-center gap-2">
+            <button type="button" id="btnSaveSinkToLedger" class="px-3.5 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer shadow-sm">
+              حفظ الفاتورة + ترحيل الدفعة للصندوق
+            </button>
+            <button type="button" id="btnCopySinkInv" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer shadow-sm">
+              نسخ نص الفاتورة
+            </button>
+            <button type="button" id="btnPrintSinkInv" class="px-3.5 py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer shadow-sm">
+              طباعة ورقة واحدة (PDF)
+            </button>
+          </div>
+        </div>
+
+        <div class="no-print grid grid-cols-1 sm:grid-cols-5 gap-3 mb-4 bg-amber-50/50 border border-amber-200/70 rounded-xl p-3.5">
+          <div>
+            <label for="invCustomer" class="block text-xs font-bold text-slate-700 mb-1">اسم الزبون</label>
+            <input type="text" id="invCustomer" placeholder="مثال: أبو محمد" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="invCustPhone" class="block text-xs font-bold text-slate-700 mb-1">رقم هاتف الزبون</label>
+            <input type="text" id="invCustPhone" placeholder="09xxxxxxxx" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="invDate" class="block text-xs font-bold text-slate-700 mb-1">التاريخ</label>
+            <input type="date" id="invDate" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="invNumber" class="block text-xs font-bold text-slate-700 mb-1">رقم الفاتورة</label>
+            <input type="text" id="invNumber" value="GR-1001" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="invPaidFirst" class="block text-xs font-bold text-slate-700 mb-1">الدفعة الأولى</label>
+            <input type="number" id="invPaidFirst" value="0" min="0" step="any" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-green-700 focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+        </div>
+
+        <div class="print-meta-grid grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 mb-2.5 text-xs">
+          <div><span class="text-slate-500 font-semibold">رقم الفاتورة:</span> <strong id="metaInvNo" class="text-slate-900 font-extrabold mr-1">GR-1001</strong></div>
+          <div><span class="text-slate-500 font-semibold">التاريخ:</span> <strong id="metaInvDate" class="text-slate-900 font-extrabold mr-1">-</strong></div>
+          <div><span class="text-slate-500 font-semibold">الزبون:</span> <strong id="metaInvCustomer" class="text-slate-900 font-extrabold mr-1">زبون نقدي</strong></div>
+          <div><span class="text-slate-500 font-semibold">النوع:</span> <strong id="metaGraniteName" class="text-[#d97706] font-extrabold mr-1">-</strong></div>
+          <div><span class="text-slate-500 font-semibold">الشكل:</span> <strong id="metaShapeName" class="text-slate-900 font-extrabold mr-1">حرف L</strong></div>
+        </div>
+
+        <div class="print-diagram-box bg-slate-50 border border-slate-200 rounded-xl p-2.5 mb-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-[#1e293b]">مخطط قياسات المجلى التوضيحي</span>
+            <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">عرض الطاولة الثابت: 65 سم</span>
+          </div>
+          <div id="sinkDiagramBox" class="w-full flex justify-center items-center bg-white border border-slate-200/80 rounded-lg p-1.5 overflow-hidden"></div>
+        </div>
+
+        <div class="print-summary-box grid grid-cols-3 gap-2 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 mb-2.5 text-xs">
+          <div><span class="text-slate-500 font-semibold">الطول الخام:</span> <strong id="sumRaw" class="text-slate-900 font-extrabold mr-1">0 سم</strong></div>
+          <div><span class="text-slate-500 font-semibold">الطول الصافي:</span> <strong id="sumNet" class="text-slate-900 font-extrabold mr-1">0 سم</strong></div>
+          <div><span class="text-slate-500 font-semibold">إجمالي الغرانيت:</span> <strong id="sumSqm" class="text-[#d97706] font-extrabold mr-1">0.000 م²</strong></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 bg-slate-50/70">
+                <th class="py-1.5 px-2 text-right font-bold">البند</th>
+                <th class="py-1.5 px-2 text-left font-bold">القيمة</th>
+              </tr>
+            </thead>
+            <tbody id="invBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div class="print-summary-box mt-2.5 grid grid-cols-2 gap-2 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-xs">
+          <div><span class="text-slate-500 font-semibold">الدفعة الأولى:</span> <strong id="sinkSumPaid" class="text-green-600 font-extrabold mr-1">$0.00</strong></div>
+          <div class="text-left"><span class="text-slate-500 font-semibold">المتبقي:</span> <strong id="sinkSumRem" class="text-red-600 font-extrabold mr-1">$0.00</strong></div>
+        </div>
+
+        <div class="print-total-bar mt-2.5 bg-[#1e293b] text-white rounded-xl p-3.5 flex items-center justify-between shadow-sm">
+          <span class="text-sm font-bold">الإجمالي النهائي للمجلى:</span>
+          <strong id="grandTot" class="text-lg sm:text-xl font-extrabold text-amber-400">$0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- التبويب 3 (sec2): الصندوق وحركة النقد + تحويل العملة                  -->
+    <!-- ===================================================================== -->
+    <section id="sec2" class="hidden space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <span class="text-xs font-bold text-slate-500 block">مقبوضات الدولار (+)</span>
+          <strong id="cashTotalInUSD" class="text-lg font-extrabold text-green-600 mt-1 block">$0.00</strong>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <span class="text-xs font-bold text-slate-500 block">مدفوعات الدولار (-)</span>
+          <strong id="cashTotalOutUSD" class="text-lg font-extrabold text-red-600 mt-1 block">$0.00</strong>
+        </div>
+        <div class="bg-[#1e293b] text-white rounded-2xl p-4 shadow-sm border border-slate-700">
+          <span class="text-xs font-bold text-slate-300 block">صافي الصندوق (دولار)</span>
+          <strong id="cashNetBalanceUSD" class="text-xl font-extrabold text-amber-400 mt-1 block">$0.00</strong>
+        </div>
+        <div class="bg-sky-900 text-white rounded-2xl p-4 shadow-sm border border-sky-700">
+          <span class="text-xs font-bold text-sky-200 block">صافي الصندوق (سوري)</span>
+          <strong id="cashNetBalanceSYP" class="text-xl font-extrabold text-white mt-1 block">0 ل.س</strong>
+        </div>
+      </div>
+
+      <!-- أداة تحويل العملة -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-3 border-b border-slate-100">تحويل العملة (دولار ↔ ليرة سورية) مع سعر الصرف لكل عملية</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+          <div>
+            <label for="convDir" class="block text-xs font-bold text-slate-700 mb-1">اتجاه التحويل</label>
+            <select id="convDir" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold">
+              <option value="usd_to_syp">من دولار ($) إلى سوري (ل.س)</option>
+              <option value="syp_to_usd">من سوري (ل.س) إلى دولار ($)</option>
+            </select>
+          </div>
+          <div>
+            <label for="convAmount" class="block text-xs font-bold text-slate-700 mb-1">المبلغ</label>
+            <input type="number" id="convAmount" min="0" step="any" placeholder="مثال: 100" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="convRate" class="block text-xs font-bold text-slate-700 mb-1">سعر الصرف لهذه العملية</label>
+            <input type="number" id="convRate" min="0" step="any" placeholder="اكتب سعر الصرف" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+          </div>
+          <div class="bg-[#1e293b] text-white rounded-xl p-2.5 text-center">
+            <span class="text-[11px] text-slate-300 block">الناتج النهائي</span>
+            <strong id="convResult" class="text-base font-extrabold text-amber-400">0</strong>
+          </div>
+        </div>
+        <button type="button" id="btnRecordConv" class="mt-3 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold cursor-pointer">
+          ترحيل عملية التحويل إلى الصندوق (خصم عملة وإضافة الأخرى)
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-4 border-b border-slate-100">تسجيل حركة نقدية</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-3.5">
+          <div>
+            <label for="cashDir" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">نوع الحركة النقدية</label>
+            <select id="cashDir" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+              <option value="out">مدفوعات / صادر من الصندوق (-)</option>
+              <option value="in">مقبوضات / وارد إلى الصندوق (+)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cashCurrency" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">العملة</label>
+            <select id="cashCurrency" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+              <option value="USD">دولار ($)</option>
+              <option value="SYP">ليرة سورية (ل.س)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cashCategory" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">التصنيف</label>
+            <select id="cashCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-4">
+          <div>
+            <label for="cashAmount" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">المبلغ</label>
+            <input type="number" id="cashAmount" min="0" step="any" placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="cashParty" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">الجهة / الشخص</label>
+            <input type="text" id="cashParty" placeholder="مثال: أبو علي / صاحب العمل" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="cashDate" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">التاريخ</label>
+            <input type="date" id="cashDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="cashNote" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">البيان / التفصيل</label>
+          <input type="text" id="cashNote" placeholder="مثال: يومية عمال المنشرة / صيانة منشار" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+        </div>
+
+        <button type="button" id="btnAddCashTx" class="w-full py-3 px-4 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-bold text-sm transition cursor-pointer shadow-sm">
+          حفظ الحركة في الصندوق
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3.5 border-b border-slate-100">
+          <h2 class="text-base font-bold text-[#1e293b]">سجل حركات الصندوق التفصيلي</h2>
+          <select id="cashFilter" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold">
+            <option value="all">جميع الحركات</option>
+            <option value="in">المقبوضات والواردات فقط (+)</option>
+            <option value="out">المصروفات والمسحوبات فقط (-)</option>
+          </select>
+        </div>
+        <div id="cashTxList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- التبويب 4 (sec3): سجل فواتير الزبائن والأقساط                          -->
+    <!-- ===================================================================== -->
+    <section id="sec3" class="hidden space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <span class="text-xs font-bold text-slate-500 block">إجمالي مبيعات الفواتير</span>
+          <strong id="ledTotalSales" class="text-xl font-extrabold text-slate-900 mt-1 block">$0.00</strong>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <span class="text-xs font-bold text-slate-500 block">إجمالي المقبوضات من الزبائن</span>
+          <strong id="ledTotalPaid" class="text-xl font-extrabold text-green-600 mt-1 block">$0.00</strong>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <span class="text-xs font-bold text-slate-500 block">إجمالي الذمم المتبقية</span>
+          <strong id="ledTotalRem" class="text-xl font-extrabold text-red-600 mt-1 block">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3.5 border-b border-slate-100">
+          <h2 class="text-base font-bold text-[#1e293b]">سجل فواتير الزبائن والأقساط (الحجر والمجالي)</h2>
+          <span id="ledCountBadge" class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-bold">0 فاتورة</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_180px] gap-3 mb-4">
+          <input type="text" id="ledSearchInput" placeholder="بحث باسم الزبون، رقم الهاتف، أو رقم الفاتورة..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          <select id="ledFilterType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+            <option value="all">جميع الفواتير</option>
+            <option value="stone">فواتير الحجر فقط</option>
+            <option value="sink">فواتير المجالي فقط</option>
+            <option value="unpaid">التي عليها رصيد متبقي</option>
+          </select>
+        </div>
+
+        <div id="custLedgerList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- التبويب 5 (sec4): البضاعة الداخلة / الموردون                         -->
+    <!-- ===================================================================== -->
+    <section id="sec4" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-4 border-b border-slate-100">تسجيل قيد بضاعة داخلة على المنشرة (حجر أو غرانيت)</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3.5 mb-3.5">
+          <div>
+            <label for="incCategory" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">نوع البضاعة الداخلة</label>
+            <select id="incCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+              <option value="غرانيت">غرانيت (ألواح / قص)</option>
+              <option value="حجر">حجر (كتل / تلبيس / خام)</option>
+            </select>
+          </div>
+          <div>
+            <label for="incCurrency" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">العملة</label>
+            <select id="incCurrency" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+              <option value="USD">دولار ($)</option>
+              <option value="SYP">ليرة سورية (ل.س)</option>
+            </select>
+          </div>
+          <div>
+            <label for="incGoods" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">اسم البضاعة / البيان</label>
+            <input type="text" id="incGoods" placeholder="مثال: 15 لوح غرانيت غالكسي" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="incCenter" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">اسم المركز / المورد</label>
+            <input type="text" id="incCenter" placeholder="مثال: مركز الشام للحجر" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+          <div>
+            <label for="incTotal" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">المبلغ الكلي</label>
+            <input type="number" id="incTotal" min="0" step="any" placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="incPay1" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">الدفعة الأولى (تُخصم من الصندوق تلقائياً)</label>
+            <input type="number" id="incPay1" min="0" step="any" placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+        </div>
+
+        <button type="button" id="btnAddInc" class="w-full py-3 px-4 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-bold text-sm transition cursor-pointer shadow-sm">
+          حفظ قيد البضاعة الداخلة
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-4 border-b border-slate-100">سجل البضائع الداخلة والدفعات للموردين</h2>
+        <div id="incList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- التبويب 6 (sec5): الأسعار والربط مع جيميل وأمان المعلومات            -->
+    <!-- ===================================================================== -->
+    <section id="sec5" class="hidden space-y-4">
+      <!-- الربط السحابي مع حساب جيميل -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100">
+          <h2 class="text-base font-bold text-[#1e293b]">الربط التلقائي مع حساب جيميل (Google Drive عبر Apps Script)</h2>
+          <span id="cloudStatusText" class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-bold">آخر مزامنة: لم تتم بعد</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <div>
+            <label for="gsWebAppUrl" class="block text-xs font-bold text-slate-700 mb-1">رابط Google Apps Script Web App URL</label>
+            <input type="url" id="gsWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+          <div>
+            <label for="gsSecretToken" class="block text-xs font-bold text-slate-700 mb-1">رمز أمان خاص بك (PIN / Secret Key)</label>
+            <input type="password" id="gsSecretToken" placeholder="مثال: Mskana#2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <label class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
+            <input type="checkbox" id="gsAutoSync" class="w-4 h-4 accent-[#d97706] rounded cursor-pointer" />
+            <span>مزامنة تلقائية مع الجيميل عند كل تعديل أو حفظ</span>
+          </label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnSaveCloudCfg" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold cursor-pointer">حفظ إعدادات الربط</button>
+            <button type="button" id="btnPushCloud" class="px-3.5 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm font-bold cursor-pointer">رفع نسخة الآن إلى جيميل</button>
+            <button type="button" id="btnPullCloud" class="px-3.5 py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">سحب أحدث نسخة من جيميل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- النسخ الاحتياطي -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-3 border-b border-slate-100">النسخ الاحتياطي (JSON)</h2>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" id="btnExportJson" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer">تصدير نسخة احتياطية (JSON)</button>
+          <button type="button" id="btnImportJson" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer">استيراد نسخة احتياطية (JSON)</button>
+          <input type="file" id="fileImportJson" accept=".json,application/json" class="hidden" />
+          <button type="button" id="btnResetDefaults" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer">إعادة ضبط الأسعار الافتراضية</button>
+        </div>
+      </div>
+
+      <!-- إدارة أسعار الحجر -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-4 border-b border-slate-100">إدارة أسعار أصناف الحجر</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_130px_130px_auto] gap-2 mb-4">
+          <input type="text" id="newSName" placeholder="اسم صنف الحجر (مثال: حجر أبيض تلبيس)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          <select id="newSUnit" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+            <option value="sqm">متر مربع (م²)</option>
+            <option value="lm">متر طولي (م.ط)</option>
+          </select>
+          <input type="number" id="newSPrice" placeholder="سعر الحجر" min="0" step="any" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          <button type="button" id="btnAddS" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-bold text-sm transition cursor-pointer shadow-sm">إضافة</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 text-right font-bold">الصنف</th>
+                <th class="py-2 text-right font-bold">الوحدة</th>
+                <th class="py-2 text-right font-bold">سعر الحجر</th>
+                <th class="py-2 text-left font-bold">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="sList" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- إدارة أنواع مصانعات الحجر (خانة مستقلة متعددة الخيارات) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-4 border-b border-slate-100">إدارة أنواع مصانعات الحجر وأسعارها</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_140px_auto] gap-2 mb-4">
+          <input type="text" id="newSWName" placeholder="نوع مصانعة الحجر (مثال: نحت / جلي / شطف)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          <input type="number" id="newSWPrice" placeholder="السعر (/م)" min="0" step="any" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          <button type="button" id="btnAddSW" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-bold text-sm transition cursor-pointer shadow-sm">إضافة</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 text-right font-bold">نوع المصانعة</th>
+                <th class="py-2 text-right font-bold">السعر</th>
+                <th class="py-2 text-left font-bold">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="swList" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- إدارة أسعار الغرانيت -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-4 border-b border-slate-100">إدارة أنواع الغرانيت وأسعارها</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_140px_auto] gap-2 mb-4">
+          <input type="text" id="newGName" placeholder="اسم الغرانيت" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          <input type="number" id="newGPrice" placeholder="السعر ($/م²)" min="0" step="any" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          <button type="button" id="btnAddG" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-bold text-sm transition cursor-pointer shadow-sm">إضافة</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 text-right font-bold">النوع</th>
+                <th class="py-2 text-right font-bold">السعر</th>
+                <th class="py-2 text-left font-bold">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="gList" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- إدارة أسعار المصانعة للمجالي -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-base font-bold text-[#1e293b] pb-2.5 mb-4 border-b border-slate-100">إدارة أنواع مصانعة الطاولات وأسعارها</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_140px_auto] gap-2 mb-4">
+          <input type="text" id="newWName" placeholder="نوع المصانعة" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          <input type="number" id="newWPrice" placeholder="السعر ($/م)" min="0" step="any" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+          <button type="button" id="btnAddW" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-bold text-sm transition cursor-pointer shadow-sm">إضافة</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 text-right font-bold">المصانعة</th>
+                <th class="py-2 text-right font-bold">السعر</th>
+                <th class="py-2 text-left font-bold">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="wList" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- نافذة معاينة تفاصيل فاتورة محفوظة -->
+  <div id="modalOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 shadow-xl border border-slate-200">
+      <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+        <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-slate-900">تفاصيل الفاتورة</h3>
+        <button type="button" id="btnCloseModal" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">إغلاق ✕</button>
+      </div>
+      <div id="modalDiagramWrap" class="hidden mb-3 bg-slate-50 border border-slate-200 rounded-xl p-2 flex justify-center"></div>
+      <pre id="modalBodyText" class="whitespace-pre-wrap font-sans text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-800 leading-relaxed"></pre>
+      <div class="flex flex-wrap items-center justify-end gap-2 mt-4">
+        <button type="button" id="btnModalCopy" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold cursor-pointer">نسخ نص الفاتورة</button>
+        <button type="button" id="btnModalLoad" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">تحميل في الحاسبة للطباعة PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'maskana_modern_sawmill_v5';
+      const CLOUD_CFG_KEY = 'maskana_gmail_cloud_cfg_v1';
+      const WORKSHOP_NAME = 'منشرة مسكنة الحديثة';
+      const WORKSHOP_PHONE = '0988130163';
+
+      const DEFAULT_GRANITES = [
+        { n: 'غالكسي أسود', p: 65 },
+        { n: 'دبل بلاك', p: 55 },
+        { n: 'نيو حلايب', p: 35 },
+        { n: 'جندولا', p: 38 },
+      ];
+
+      const DEFAULT_WORKS = [
+        { n: 'مبروم / طير', p: 5 },
+        { n: 'شطف عادي', p: 3 },
+        { n: 'دبل سماكة', p: 8 },
+      ];
+
+      const DEFAULT_STONE_WORKS = [
+        { n: 'بدون مصانعة', p: 0 },
+        { n: 'نحت عادي', p: 4 },
+        { n: 'جلي وتلميع', p: 3 },
+        { n: 'شطف حواف', p: 2 },
+        { n: 'دبل سماكة', p: 7 },
+      ];
+
+      const DEFAULT_STONES = [
+        { n: 'حجر أبيض تلبيس', u: 'sqm', p: 18 },
+        { n: 'شرشف واجهات', u: 'lm', p: 12 },
+        { n: 'كرانيش حجر', u: 'lm', p: 15 },
+        { n: 'بلاط حجر أرضيات', u: 'sqm', p: 22 },
+      ];
+
+      const CASH_OUT_CATS = [
+        'أجور عمال المنشرة',
+        'مصاريف المنشرة (كهرباء / صيانة / مستلزمات)',
+        'مسحوبات صاحب العمل',
+        'دفعة لمورد بضاعة',
+        'تصريف عملة',
+        'مصاريف نثرية أخرى',
+      ];
+
+      const CASH_IN_CATS = [
+        'إيداع من صاحب العمل',
+        'تسديد دين قديم من زبون',
+        'مقبوضات فاتورة مبيعات',
+        'تصريف عملة',
+        'إيراد خارجي متنوع',
+      ];
+
+      const state = {
+        activeTab: 0,
+        shape: 'L',
+        manualStands: false,
+        editingStoneIdx: -1,
+        modalInvoiceIdx: -1,
+        granites: DEFAULT_GRANITES.map((x) => ({ ...x })),
+        works: DEFAULT_WORKS.map((x) => ({ ...x })),
+        stoneWorks: DEFAULT_STONE_WORKS.map((x) => ({ ...x })),
+        stones: DEFAULT_STONES.map((x) => ({ ...x })),
+        stoneRows: [],
+        extras: [],
+        invoices: [],
+        incoming: [],
+        cashTxs: [],
+        cloud: { url: '', token: '', autoSync: false, lastSync: '' },
+      };
+
+      let bannerTimer = null;
+      let cloudSyncTimer = null;
+
+      function $(id) { return document.getElementById(id); }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function todayISO() { return new Date().toISOString().slice(0, 10); }
+
+      function fmtMoney(amount, currency) {
+        const val = Number(amount || 0);
+        if (currency === 'SYP') return `${Math.round(val).toLocaleString('en-US')} ل.س`;
+        return `$${val.toFixed(2)}`;
+      }
+
+      function showNotice(msg, isError) {
+        const banner = $('statusBanner');
+        if (!banner) return;
+        banner.textContent = msg;
+        banner.className = 'mb-4 rounded-xl px-4 py-3 text-sm font-semibold border transition-all ' + (isError ? 'bg-red-50 text-red-700 border-red-200' : 'bg-amber-50 text-amber-900 border-amber-200');
+        banner.classList.remove('hidden');
+        if (bannerTimer) clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(() => banner.classList.add('hidden'), 3600);
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+        document.body.removeChild(ta);
+        if (copied) showNotice(successMsg || 'تم النسخ بنجاح.');
+        else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showNotice(successMsg || 'تم النسخ بنجاح.')).catch(() => showNotice('تعذر النسخ التلقائي.', true));
+        }
+      }
+
+      function printSinglePageCard(cardId, modeClass) {
+        document.body.classList.remove('print-stone', 'print-sink');
+        document.body.classList.add(modeClass);
+        const card = $(cardId);
+        if (card) {
+          const maxSinglePagePx = 990;
+          const rectHeight = card.getBoundingClientRect().height || card.scrollHeight;
+          if (rectHeight > maxSinglePagePx) card.style.zoom = String(Math.max(0.65, Number((maxSinglePagePx / rectHeight).toFixed(2))));
+        }
+        const cleanup = () => { if (card) card.style.zoom = ''; window.removeEventListener('afterprint', cleanup); };
+        window.addEventListener('afterprint', cleanup);
+        window.print();
+        setTimeout(cleanup, 1200);
+      }
+
+      function buildSinkDiagramSVG(shape, l1, l2) {
+        const len1 = Math.max(0, parseFloat(l1) || 0);
+        const len2 = Math.max(0, parseFloat(l2) || 0);
+        if (shape === 'I') {
+          return `<svg viewBox="0 0 520 155" class="w-full max-w-lg h-auto" xmlns="http://www.w3.org/2000/svg">
+            <line x1="70" y1="24" x2="430" y2="24" stroke="#d97706" stroke-width="2" />
+            <rect x="175" y="10" width="150" height="22" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1" />
+            <text x="250" y="25" text-anchor="middle" fill="#92400e" font-size="12.5" font-weight="800">الطول: ${len1} سم</text>
+            <rect x="70" y="40" width="360" height="66" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5" />
+            <text x="250" y="78" text-anchor="middle" fill="#1e293b" font-size="13.5" font-weight="800">مجلى مستقيم (${len1} × 65 سم)</text>
+            <text x="486" y="77" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">العرض: 65 سم</text>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 540 225" class="w-full max-w-lg h-auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="90" y1="20" x2="440" y2="20" stroke="#d97706" stroke-width="2" />
+          <rect x="180" y="7" width="170" height="21" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1" />
+          <text x="265" y="21" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">الضلع الأول: ${len1} سم</text>
+          <polygon points="90,36 440,36 440,185 368,185 368,92 90,92" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" />
+          <text x="404" y="68" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="800">65×65</text>
+          <text x="36" y="68" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">عرض 65 سم</text>
+          <text x="502" y="105" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">الضلع الثاني</text>
+          <text x="502" y="122" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">${len2} سم</text>
+          <text x="404" y="218" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">العرض: 65 سم</text>
+        </svg>`;
+      }
+
+      function getSnapshot() {
+        return {
+          shape: state.shape, manualStands: state.manualStands,
+          granites: state.granites, works: state.works, stoneWorks: state.stoneWorks, stones: state.stones,
+          stoneRows: state.stoneRows, extras: state.extras,
+          invoices: state.invoices, incoming: state.incoming, cashTxs: state.cashTxs,
+          stoneForm: {
+            stCustName: $('stCustName').value, stCustPhone: $('stCustPhone').value,
+            stInvDate: $('stInvDate').value, stInvNo: $('stInvNo').value,
+            stPaidFirst: $('stPaidFirst').value, stoneCurrency: $('stoneCurrency').value,
+            selStoneWork: $('selStoneWork').value,
+          },
+          sinkForm: {
+            len1: $('len1').value, len2: $('len2').value, sinkCurrency: $('sinkCurrency').value,
+            selGranite: $('selGranite').value, selWork: $('selWork').value,
+            selSkirt: $('selSkirt').value, selWall: $('selWall').value,
+            inpStands: $('inpStands').value, inpLegs: $('inpLegs').value,
+            chkBase: $('chkBase').checked, chkCut: $('chkCut').checked,
+            chkSink: $('chkSink').checked, inpSinkPrice: $('inpSinkPrice').value,
+            invCustomer: $('invCustomer').value, invCustPhone: $('invCustPhone').value,
+            invDate: $('invDate').value, invNumber: $('invNumber').value,
+            invPaidFirst: $('invPaidFirst').value,
+          },
+        };
+      }
+
+      function saveCloudConfig() {
+        try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(state.cloud)); } catch (e) {}
+        updateCloudUI();
+      }
+
+      function loadCloudConfig() {
+        try {
+          const raw = localStorage.getItem(CLOUD_CFG_KEY);
+          if (!raw) return;
+          const cfg = JSON.parse(raw);
+          if (cfg && typeof cfg === 'object') {
+            state.cloud.url = String(cfg.url || '').trim();
+            state.cloud.token = String(cfg.token || '').trim();
+            state.cloud.autoSync = Boolean(cfg.autoSync);
+            state.cloud.lastSync = String(cfg.lastSync || '');
+          }
+        } catch (e) {}
+        $('gsWebAppUrl').value = state.cloud.url;
+        $('gsSecretToken').value = state.cloud.token;
+        $('gsAutoSync').checked = state.cloud.autoSync;
+        updateCloudUI();
+      }
+
+      function updateCloudUI() {
+        const badge = $('gmailSyncBadge');
+        const statusText = $('cloudStatusText');
+        const configured = Boolean(state.cloud.url && state.cloud.token);
+        if (badge) {
+          badge.textContent = configured ? (state.cloud.autoSync ? 'جيميل: مرتبط (تلقائي)' : 'جيميل: مرتبط') : 'جيميل: غير مرتبط';
+          badge.className = 'text-xs px-3 py-1 rounded-full font-semibold border ' + (configured ? 'bg-emerald-950 border-emerald-500 text-emerald-300' : 'bg-slate-800 border-slate-600 text-slate-300');
+        }
+        if (statusText) statusText.textContent = state.cloud.lastSync ? `آخر مزامنة: ${state.cloud.lastSync}` : (configured ? 'جاهز للمزامنة مع جيميل' : 'آخر مزامنة: لم تتم بعد');
+      }
+
+      function scheduleAutoCloudSync() {
+        if (!state.cloud.autoSync || !state.cloud.url || !state.cloud.token) return;
+        if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => pushSnapshotToGmail(true), 1200);
+      }
+
+      async function pushSnapshotToGmail(silent) {
+        const url = (state.cloud.url || '').trim(), token = (state.cloud.token || '').trim();
+        if (!url || !token) { if (!silent) showNotice('أدخل رابط السكربت ورمز الأمان أولاً.', true); return; }
+        try {
+          const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}token=${encodeURIComponent(token)}`, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ payload: getSnapshot() }),
+          });
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error('fail');
+          state.cloud.lastSync = new Date().toLocaleTimeString('ar-SY');
+          saveCloudConfig();
+          if (!silent) showNotice('تم رفع النسخة إلى جيميل بنجاح.');
+        } catch (err) { if (!silent) showNotice('تعذر الرفع إلى جيميل.', true); }
+      }
+
+      async function pullSnapshotFromGmail() {
+        const url = (state.cloud.url || '').trim(), token = (state.cloud.token || '').trim();
+        if (!url || !token) { showNotice('أدخل رابط السكربت ورمز الأمان أولاً.', true); return; }
+        try {
+          const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}token=${encodeURIComponent(token)}`, { method: 'GET' });
+          const data = await res.json();
+          if (!data || !data.payload) { showNotice('لا توجد نسخة محفوظة في جيميل بعد.', true); return; }
+          applySnapshot(data.payload);
+          saveToStorage(false);
+          state.cloud.lastSync = new Date().toLocaleTimeString('ar-SY');
+          saveCloudConfig();
+          showNotice('تم سحب أحدث نسخة من جيميل.');
+        } catch (err) { showNotice('تعذر السحب من جيميل.', true); }
+      }
+
+      function saveToStorage(triggerCloud = true) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getSnapshot())); } catch (e) {}
+        if (triggerCloud) scheduleAutoCloudSync();
+      }
+
+      function applySnapshot(data) {
+        if (!data || typeof data !== 'object') return;
+        if (Array.isArray(data.granites) && data.granites.length) state.granites = data.granites.map((g) => ({ n: String(g.n), p: Math.max(0, parseFloat(g.p) || 0) }));
+        if (Array.isArray(data.works) && data.works.length) state.works = data.works.map((w) => ({ n: String(w.n), p: Math.max(0, parseFloat(w.p) || 0) }));
+        if (Array.isArray(data.stoneWorks) && data.stoneWorks.length) state.stoneWorks = data.stoneWorks.map((w) => ({ n: String(w.n), p: Math.max(0, parseFloat(w.p) || 0) }));
+        if (Array.isArray(data.stones) && data.stones.length) state.stones = data.stones.map((s) => ({ n: String(s.n), u: s.u === 'lm' ? 'lm' : 'sqm', p: Math.max(0, parseFloat(s.p) || 0) }));
+        if (Array.isArray(data.stoneRows)) state.stoneRows = data.stoneRows.map((r) => ({ name: String(r.name || ''), workName: String(r.workName || ''), unit: r.unit === 'lm' ? 'lm' : 'sqm', qty: Math.max(1, parseInt(r.qty, 10) || 1), len: Math.max(0, parseFloat(r.len) || 0), wid: Math.max(0, parseFloat(r.wid) || 0), price: Math.max(0, parseFloat(r.price) || 0), workPrice: Math.max(0, parseFloat(r.workPrice) || 0) }));
+        if (Array.isArray(data.extras)) state.extras = data.extras.map((e) => ({ n: String(e.n), p: Math.max(0, parseFloat(e.p) || 0) }));
+        if (Array.isArray(data.invoices)) state.invoices = data.invoices.map((inv) => ({ ...inv, currency: inv.currency === 'SYP' ? 'SYP' : 'USD' }));
+        if (Array.isArray(data.incoming)) state.incoming = data.incoming.map((x) => ({ ...x, currency: x.currency === 'SYP' ? 'SYP' : 'USD' }));
+        if (Array.isArray(data.cashTxs)) state.cashTxs = data.cashTxs.map((tx) => ({ ...tx, currency: tx.currency === 'SYP' ? 'SYP' : 'USD' }));
+        state.manualStands = Boolean(data.manualStands);
+        refreshAllSelects();
+        if (data.stoneForm) {
+          if (data.stoneForm.stoneCurrency) $('stoneCurrency').value = data.stoneForm.stoneCurrency;
+          if (data.stoneForm.selStoneWork !== undefined) $('selStoneWork').value = data.stoneForm.selStoneWork;
+          if (data.stoneForm.stCustName !== undefined) $('stCustName').value = data.stoneForm.stCustName;
+          if (data.stoneForm.stCustPhone !== undefined) $('stCustPhone').value = data.stoneForm.stCustPhone;
+          if (data.stoneForm.stInvDate) $('stInvDate').value = data.stoneForm.stInvDate;
+          if (data.stoneForm.stInvNo) $('stInvNo').value = data.stoneForm.stInvNo;
+          if (data.stoneForm.stPaidFirst !== undefined) $('stPaidFirst').value = data.stoneForm.stPaidFirst;
+        }
+        if (data.sinkForm) {
+          if (data.sinkForm.sinkCurrency) $('sinkCurrency').value = data.sinkForm.sinkCurrency;
+          if (data.sinkForm.len1 !== undefined) $('len1').value = data.sinkForm.len1;
+          if (data.sinkForm.len2 !== undefined) $('len2').value = data.sinkForm.len2;
+        }
+        setShape(data.shape === 'I' ? 'I' : 'L', true, false);
+        updateStoneLinePreview();
+        renderStoneInvoice(false);
+        renderExtras();
+        calcSink(false);
+        renderCashBox();
+        renderCustomerLedger();
+        renderIncoming();
+      }
+
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('maskana_modern_sawmill_v4');
+          if (!raw) return false;
+          applySnapshot(JSON.parse(raw));
+          return true;
+        } catch (e) { return false; }
+      }
+
+      function showTab(idx) {
+        state.activeTab = idx;
+        ['sec0', 'sec1', 'sec2', 'sec3', 'sec4', 'sec5'].forEach((secId, i) => {
+          const isActive = i === idx;
+          $(secId).classList.toggle('hidden', !isActive);
+          const btn = $('tabBtn' + i);
+          btn.classList.toggle('bg-[#d97706]', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+          btn.classList.toggle('bg-slate-700', !isActive);
+          btn.classList.toggle('text-slate-100', !isActive);
+        });
+      }
+
+      function populateCashCategories() {
+        const list = $('cashDir').value === 'in' ? CASH_IN_CATS : CASH_OUT_CATS;
+        $('cashCategory').innerHTML = list.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      }
+
+      function recordCashTransaction(dir, cat, amount, currency, party, note, date, autoLinked) {
+        const val = Math.max(0, parseFloat(amount) || 0);
+        if (val <= 0) return;
+        state.cashTxs.unshift({
+          id: 'tx_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          dir: dir === 'in' ? 'in' : 'out',
+          cat: String(cat || ''),
+          amount: val,
+          currency: currency === 'SYP' ? 'SYP' : 'USD',
+          party: String(party || ''),
+          note: String(note || ''),
+          date: String(date || todayISO()),
+          autoLinked: Boolean(autoLinked),
+        });
+        renderCashBox();
+      }
+
+      function renderCashBox() {
+        let inUSD = 0, outUSD = 0, inSYP = 0, outSYP = 0;
+        state.cashTxs.forEach((tx) => {
+          if (tx.currency === 'SYP') {
+            if (tx.dir === 'in') inSYP += tx.amount; else outSYP += tx.amount;
+          } else {
+            if (tx.dir === 'in') inUSD += tx.amount; else outUSD += tx.amount;
+          }
+        });
+        const netUSD = inUSD - outUSD;
+        const netSYP = inSYP - outSYP;
+        $('cashTotalInUSD').textContent = fmtMoney(inUSD, 'USD');
+        $('cashTotalOutUSD').textContent = fmtMoney(outUSD, 'USD');
+        $('cashNetBalanceUSD').textContent = fmtMoney(netUSD, 'USD');
+        $('cashNetBalanceSYP').textContent = fmtMoney(netSYP, 'SYP');
+        $('headerCashBalanceUSD').textContent = fmtMoney(netUSD, 'USD');
+        $('headerCashBalanceSYP').textContent = fmtMoney(netSYP, 'SYP');
+
+        const filter = $('cashFilter').value;
+        const filtered = state.cashTxs.map((tx, idx) => ({ tx, idx })).filter(({ tx }) => (filter === 'all' ? true : tx.dir === filter));
+        if (!filtered.length) { $('cashTxList').innerHTML = '<div class="text-sm text-slate-500 py-4 text-center">لا توجد حركات نقدية مسجلة بعد.</div>'; return; }
+        $('cashTxList').innerHTML = filtered.map(({ tx, idx }) => {
+          const isIn = tx.dir === 'in';
+          return `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs px-2.5 py-0.5 rounded-full font-extrabold ${isIn ? 'bg-green-100 text-green-800 border border-green-300' : 'bg-red-100 text-red-800 border border-red-300'}">${isIn ? 'وارد (+)' : 'صادر (-)'}</span>
+                <strong class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(tx.cat)}</strong>
+                <span class="text-xs text-slate-400">• ${escapeHtml(tx.date)}</span>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-700">${tx.party ? `<strong>${escapeHtml(tx.party)}:</strong> ` : ''}${escapeHtml(tx.note || '-')}</div>
+            </div>
+            <div class="flex items-center gap-3 mr-auto">
+              <strong class="text-base font-extrabold ${isIn ? 'text-green-600' : 'text-red-600'}" dir="ltr">${isIn ? '+' : '-'}${fmtMoney(tx.amount, tx.currency)}</strong>
+              <button type="button" data-del-tx="${idx}" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer">حذف</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      function calcConv() {
+        const dir = $('convDir').value;
+        const amt = parseFloat($('convAmount').value) || 0;
+        const rate = parseFloat($('convRate').value) || 0;
+        if (amt <= 0 || rate <= 0) { $('convResult').textContent = '0'; return 0; }
+        const res = dir === 'usd_to_syp' ? amt * rate : amt / rate;
+        $('convResult').textContent = fmtMoney(res, dir === 'usd_to_syp' ? 'SYP' : 'USD');
+        return res;
+      }
+
+      function getSelectedStoneWork() {
+        const sw = state.stoneWorks[parseInt($('selStoneWork').value, 10) || 0] || { n: 'بدون مصانعة', p: 0 };
+        return sw;
+      }
+
+      function computeStoneRowMetrics(row) {
+        const qty = Math.max(1, parseInt(row.qty, 10) || 1);
+        const len = Math.max(0, parseFloat(row.len) || 0);
+        const wid = Math.max(0, parseFloat(row.wid) || 0);
+        const price = Math.max(0, parseFloat(row.price) || 0);
+        const workPrice = Math.max(0, parseFloat(row.workPrice) || 0);
+        const measure = row.unit === 'lm' ? (len / 100) * qty : (len / 100) * (wid / 100) * qty;
+        return { measure, stoneCost: measure * price, workCost: measure * workPrice, total: measure * (price + workPrice) };
+      }
+
+      function updateStoneLinePreview() {
+        const unit = $('stoneUnitType').value;
+        const cur = $('stoneCurrency').value;
+        const sw = getSelectedStoneWork();
+        const extraWork = Math.max(0, parseFloat($('stoneWorkPrice').value) || 0);
+        const totalWorkPerMeter = (parseFloat(sw.p) || 0) + extraWork;
+        $('stoneWidthWrap').classList.toggle('opacity-40', unit === 'lm');
+        $('stoneWidth').disabled = unit === 'lm';
+        const { measure, total } = computeStoneRowMetrics({
+          unit,
+          qty: $('stoneQty').value,
+          len: $('stoneLength').value,
+          wid: $('stoneWidth').value,
+          price: $('stonePrice').value,
+          workPrice: totalWorkPerMeter,
+        });
+        $('stoneLinePreviewQty').textContent = `${measure.toFixed(3)} ${unit === 'lm' ? 'م.ط' : 'م²'}`;
+        $('stoneLinePreviewTot').textContent = fmtMoney(total, cur);
+      }
+
+      function renderStoneInvoice(shouldSave = true) {
+        const cur = $('stoneCurrency').value;
+        $('stMetaNo').textContent = ($('stInvNo').value || '').trim() || 'ST-1001';
+        $('stMetaDate').textContent = ($('stInvDate').value || '').trim() || todayISO();
+        $('stMetaCust').textContent = ($('stCustName').value || '').trim() || 'زبون نقدي';
+        $('stMetaPhone').textContent = ($('stCustPhone').value || '').trim() || '-';
+
+        let totalSqm = 0, totalLm = 0, grandTotal = 0;
+        if (!state.stoneRows.length) {
+          $('stoneRowsBody').innerHTML = '<tr><td colspan="9" class="py-4 text-center text-slate-400 text-xs">لم يتم إضافة أي قياسات حجر بعد.</td></tr>';
+        } else {
+          $('stoneRowsBody').innerHTML = state.stoneRows.map((r, i) => {
+            const { measure, total } = computeStoneRowMetrics(r);
+            if (r.unit === 'lm') totalLm += measure; else totalSqm += measure;
+            grandTotal += total;
+            return `<tr class="hover:bg-slate-50/80">
+              <td class="py-2 px-2 font-bold text-slate-500">${i + 1}</td>
+              <td class="py-2 px-2 font-bold text-slate-800">${escapeHtml(r.name)}</td>
+              <td class="py-2 px-2 text-slate-600">${r.unit === 'lm' ? `${r.len} سم (طولي)` : `${r.len} × ${r.wid} سم`}</td>
+              <td class="py-2 px-2 font-semibold">${r.qty}</td>
+              <td class="py-2 px-2 font-bold text-[#d97706]">${measure.toFixed(3)} ${r.unit === 'lm' ? 'م.ط' : 'م²'}</td>
+              <td class="py-2 px-2">${fmtMoney(r.price, cur)}</td>
+              <td class="py-2 px-2">${escapeHtml(r.workName || 'مصانعة')} (${fmtMoney(r.workPrice || 0, cur)})</td>
+              <td class="py-2 px-2 text-left font-extrabold text-slate-900">${fmtMoney(total, cur)}</td>
+              <td class="no-print py-2 px-2 text-left whitespace-nowrap">
+                <button type="button" data-st-del="${i}" class="px-2 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer">حذف</button>
+              </td>
+            </tr>`;
+          }).join('');
+        }
+        const paidFirst = Math.max(0, parseFloat($('stPaidFirst').value) || 0);
+        const remaining = Math.max(0, grandTotal - paidFirst);
+        $('stSumSqm').textContent = `${totalSqm.toFixed(3)} م²`;
+        $('stSumLm').textContent = `${totalLm.toFixed(3)} م.ط`;
+        $('stSumPaid').textContent = fmtMoney(paidFirst, cur);
+        $('stSumRem').textContent = fmtMoney(remaining, cur);
+        $('stGrandTot').textContent = fmtMoney(grandTotal, cur);
+        if (shouldSave) saveToStorage(true);
+        return { totalSqm, totalLm, grandTotal, paidFirst, remaining, cur };
+      }
+
+      function buildStoneInvoiceText() {
+        const info = renderStoneInvoice(false);
+        const lines = state.stoneRows.map((r, i) => {
+          const { measure, total } = computeStoneRowMetrics(r);
+          return `${i + 1}. ${r.name} = ${measure.toFixed(3)} ${r.unit === 'lm' ? 'م.ط' : 'م²'} (حجر: ${fmtMoney(r.price, info.cur)} + ${r.workName || 'مصانعة'}: ${fmtMoney(r.workPrice || 0, info.cur)}) = ${fmtMoney(total, info.cur)}`;
+        });
+        return [`🏛️ *${WORKSHOP_NAME}*`, `📞 للاستفسار: ${WORKSHOP_PHONE}`, `🪨 فاتورة مبيعات حجر (${$('stMetaNo').textContent})`, ...lines, `💰 الإجمالي: ${fmtMoney(info.grandTotal, info.cur)}`].join('\n');
+      }
+
+      function setShape(newShape, preserveStands, shouldSave = true) {
+        state.shape = newShape;
+        if (!preserveStands) state.manualStands = false;
+        const isL = newShape === 'L';
+        $('btnShapeL').className = 'p-3 rounded-xl border-2 text-sm font-bold transition-all cursor-pointer text-right ' + (isL ? 'border-[#d97706] bg-amber-50/80 text-amber-900' : 'border-slate-200 bg-white text-slate-700');
+        $('btnShapeI').className = 'p-3 rounded-xl border-2 text-sm font-bold transition-all cursor-pointer text-right ' + (!isL ? 'border-[#d97706] bg-amber-50/80 text-amber-900' : 'border-slate-200 bg-white text-slate-700');
+        $('wrapLen2').classList.toggle('hidden', !isL);
+        $('lblLen1').textContent = isL ? 'طول الضلع الأول (سم)' : 'طول المجلى الكامل (سم)';
+        calcSink(shouldSave);
+      }
+
+      function renderExtras() {
+        if (!state.extras.length) { $('exList').innerHTML = '<div class="text-xs text-slate-400">لا توجد إضافات مخصصة حالياً.</div>'; return; }
+        const cur = $('sinkCurrency').value;
+        $('exList').innerHTML = state.extras.map((e, i) => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          <div><strong class="text-slate-800">${escapeHtml(e.n)}</strong> <span class="text-slate-600 mr-2 font-bold">${fmtMoney(e.p, cur)}</span></div>
+          <button type="button" data-dex="${i}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer">حذف</button>
+        </div>`).join('');
+      }
+
+      function calcSink(shouldSave = true) {
+        const cur = $('sinkCurrency').value;
+        const l1 = Math.max(0, parseFloat($('len1').value) || 0);
+        const l2 = state.shape === 'L' ? Math.max(0, parseFloat($('len2').value) || 0) : 0;
+        const granite = state.granites[parseInt($('selGranite').value, 10) || 0] || { n: '', p: 0 };
+        const work = state.works[parseInt($('selWork').value, 10) || 0] || { n: '', p: 0 };
+        const rawLen = state.shape === 'L' ? l1 + l2 : l1;
+        const netLen = state.shape === 'L' ? Math.max(0, rawLen - 65) : rawLen;
+        const topSqm = (netLen / 100) * 0.65;
+        const tableWorkCost = (Math.max(0, rawLen - 120) / 100) * work.p;
+        const skirtWidth = parseInt($('selSkirt').value, 10) || 0;
+        const skirtLen = skirtWidth > 0 ? rawLen + (parseInt($('selWall').value, 10) || 0) * 65 : 0;
+        const skirtSqm = (skirtLen / 100) * (skirtWidth / 100);
+        const skirtWorkCost = (skirtLen / 100) * (skirtWidth === 10 ? 4 : 2);
+        const baseLen = $('chkBase').checked ? Math.max(0, rawLen - 110) : 0;
+        const baseSqm = (baseLen / 100) * 0.1;
+        const mirrorSqm = (baseLen / 100) * 0.07;
+        const baseWorkCost = (baseLen / 100) * 2;
+        if (!state.manualStands) $('inpStands').value = String(Math.floor(rawLen / 85));
+        const standsCount = Math.max(0, parseInt($('inpStands').value, 10) || 0);
+        const standsCost = standsCount * 7;
+        const standsSqm = standsCount * 0.9 * 0.04;
+        const legsCount = Math.max(0, parseInt($('inpLegs').value, 10) || 0);
+        const legsSqm = legsCount * 0.65;
+        const legsWorkCost = legsCount * 0.65 * 3;
+        const miscCost = ($('chkCut').checked ? 10 : 0) + ($('chkSink').checked ? (parseFloat($('inpSinkPrice').value) || 0) : 0) + state.extras.reduce((s, x) => s + x.p, 0);
+        const totalSqm = topSqm + skirtSqm + baseSqm + mirrorSqm + standsSqm + legsSqm;
+        const graniteCost = totalSqm * granite.p;
+        const grandTotal = graniteCost + tableWorkCost + skirtWorkCost + baseWorkCost + standsCost + legsWorkCost + miscCost;
+        const paidFirst = Math.max(0, parseFloat($('invPaidFirst').value) || 0);
+        const remaining = Math.max(0, grandTotal - paidFirst);
+
+        $('metaInvNo').textContent = ($('invNumber').value || '').trim() || 'GR-1001';
+        $('metaInvDate').textContent = ($('invDate').value || '').trim() || todayISO();
+        $('metaInvCustomer').textContent = ($('invCustomer').value || '').trim() || 'زبون نقدي';
+        $('metaGraniteName').textContent = `${granite.n}`;
+        $('metaShapeName').textContent = state.shape === 'L' ? 'حرف L (65 سم)' : 'مستقيم (65 سم)';
+        $('sinkDiagramBox').innerHTML = buildSinkDiagramSVG(state.shape, l1, l2);
+        $('sumRaw').textContent = `${rawLen} سم`;
+        $('sumNet').textContent = `${netLen} سم`;
+        $('sumSqm').textContent = `${totalSqm.toFixed(3)} م²`;
+        $('invBody').innerHTML = `
+          <tr><td class="py-1.5 px-2 font-semibold">غرانيت (${totalSqm.toFixed(3)} م²)</td><td class="py-1.5 px-2 text-left font-bold">${fmtMoney(graniteCost, cur)}</td></tr>
+          <tr><td class="py-1.5 px-2 font-semibold">مصانعة الطاولة (${escapeHtml(work.n)})</td><td class="py-1.5 px-2 text-left font-bold">${fmtMoney(tableWorkCost, cur)}</td></tr>
+          <tr><td class="py-1.5 px-2 font-semibold">مصانعة النعلة والطبة</td><td class="py-1.5 px-2 text-left font-bold">${fmtMoney(skirtWorkCost + baseWorkCost, cur)}</td></tr>
+          <tr><td class="py-1.5 px-2 font-semibold">الوقافات (${standsCount}) والقوائم (${legsCount})</td><td class="py-1.5 px-2 text-left font-bold">${fmtMoney(standsCost + legsWorkCost, cur)}</td></tr>
+          <tr><td class="py-1.5 px-2 font-semibold">فتحة جرن + جرن + إضافات</td><td class="py-1.5 px-2 text-left font-bold">${fmtMoney(miscCost, cur)}</td></tr>`;
+        $('sinkSumPaid').textContent = fmtMoney(paidFirst, cur);
+        $('sinkSumRem').textContent = fmtMoney(remaining, cur);
+        $('grandTot').textContent = fmtMoney(grandTotal, cur);
+        if (shouldSave) saveToStorage(true);
+        return { l1, l2, grandTotal, paidFirst, remaining, cur };
+      }
+
+      function renderCustomerLedger() {
+        const query = ($('ledSearchInput').value || '').trim().toLowerCase();
+        const filterType = $('ledFilterType').value;
+        const filtered = state.invoices.map((inv, idx) => ({ inv, idx })).filter(({ inv }) => {
+          if (filterType === 'stone' && inv.type !== 'stone') return false;
+          if (filterType === 'sink' && inv.type !== 'sink') return false;
+          const paid = inv.pays.reduce((a, b) => a + b, 0);
+          if (filterType === 'unpaid' && (inv.total - paid) <= 0.009) return false;
+          if (query && !`${inv.customer} ${inv.phone} ${inv.invNo}`.toLowerCase().includes(query)) return false;
+          return true;
+        });
+        $('ledCountBadge').textContent = `${filtered.length} فاتورة`;
+        if (!filtered.length) { $('custLedgerList').innerHTML = '<div class="text-sm text-slate-500 py-4 text-center">لا توجد فواتير مطابقة.</div>'; return; }
+        $('custLedgerList').innerHTML = filtered.map(({ inv, idx }) => {
+          const paid = inv.pays.reduce((a, b) => a + b, 0);
+          const rem = Math.max(0, inv.total - paid);
+          const cur = inv.currency || 'USD';
+          return `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap justify-between gap-2">
+              <div class="font-extrabold text-slate-900">${escapeHtml(inv.customer)} (${escapeHtml(inv.invNo)})</div>
+              <div class="flex gap-1.5">
+                <button type="button" data-led-del="${idx}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer">حذف</button>
+              </div>
+            </div>
+            <div class="text-xs flex flex-wrap gap-4">
+              <span>الكلي: <strong>${fmtMoney(inv.total, cur)}</strong></span>
+              <span>المدفوع: <strong class="text-green-600">${fmtMoney(paid, cur)}</strong></span>
+              <span>المتبقي: <strong class="text-red-600">${fmtMoney(rem, cur)}</strong></span>
+            </div>
+            <div class="flex gap-2">
+              <input type="number" id="custPayInp_${idx}" placeholder="دفعة جديدة (${cur})" class="flex-1 px-3 py-1.5 rounded-lg border bg-white text-sm" />
+              <button type="button" data-led-pay="${idx}" class="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-bold cursor-pointer">+ دفعة</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      function renderIncoming() {
+        if (!state.incoming.length) { $('incList').innerHTML = '<div class="text-sm text-slate-500 py-2">لا توجد قيود بضاعة داخلة بعد.</div>'; return; }
+        $('incList').innerHTML = state.incoming.map((item, i) => {
+          const paid = item.pays.reduce((a, b) => a + b, 0);
+          const rem = Math.max(0, item.tot - paid);
+          const cur = item.currency || 'USD';
+          return `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex justify-between"><strong class="text-slate-900">${escapeHtml(item.g)} - ${escapeHtml(item.c)}</strong><button type="button" data-dinc="${i}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer">حذف</button></div>
+            <div class="text-xs flex gap-4"><span>الكلي: <strong>${fmtMoney(item.tot, cur)}</strong></span><span>المدفوع: <strong class="text-green-600">${fmtMoney(paid, cur)}</strong></span><span>المتبقي: <strong class="text-red-600">${fmtMoney(rem, cur)}</strong></span></div>
+            <div class="flex gap-2"><input type="number" id="payInp_${i}" placeholder="دفعة جديدة (${cur})" class="flex-1 px-3 py-1.5 rounded-lg border bg-white text-sm" /><button type="button" data-pay="${i}" class="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-bold cursor-pointer">+ دفعة</button></div>
+          </div>`;
+        }).join('');
+      }
+
+      function refreshAllSelects() {
+        $('stonePresetSel').innerHTML = '<option value="">-- اختر صنفاً جاهزاً --</option>' + state.stones.map((s, i) => `<option value="${i}">${escapeHtml(s.n)} (${s.p})</option>`).join('');
+        $('selStoneWork').innerHTML = state.stoneWorks.map((w, i) => `<option value="${i}">${escapeHtml(w.n)} (${w.p})</option>`).join('');
+        $('selGranite').innerHTML = state.granites.map((g, i) => `<option value="${i}">${escapeHtml(g.n)} (${g.p})</option>`).join('');
+        $('selWork').innerHTML = state.works.map((w, i) => `<option value="${i}">${escapeHtml(w.n)} (${w.p})</option>`).join('');
+        $('sList').innerHTML = state.stones.map((s, i) => `<tr><td class="py-2 font-semibold">${escapeHtml(s.n)}</td><td>${s.u === 'lm' ? 'م.ط' : 'م²'}</td><td class="font-bold">${s.p}</td><td class="text-left"><button type="button" data-ds="${i}" class="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer">حذف</button></td></tr>`).join('');
+        $('swList').innerHTML = state.stoneWorks.map((w, i) => `<tr><td class="py-2 font-semibold">${escapeHtml(w.n)}</td><td class="font-bold text-amber-700">${w.p}</td><td class="text-left"><button type="button" data-dsw="${i}" class="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer">حذف</button></td></tr>`).join('');
+        $('gList').innerHTML = state.granites.map((g, i) => `<tr><td class="py-2 font-semibold">${escapeHtml(g.n)}</td><td class="font-bold">${g.p}</td><td class="text-left"><button type="button" data-dg="${i}" class="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer">حذف</button></td></tr>`).join('');
+        $('wList').innerHTML = state.works.map((w, i) => `<tr><td class="py-2 font-semibold">${escapeHtml(w.n)}</td><td class="font-bold">${w.p}</td><td class="text-left"><button type="button" data-dw="${i}" class="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer">حذف</button></td></tr>`).join('');
+      }
+
+      // ربط الأحداث
+      for (let i = 0; i < 6; i++) $('tabBtn' + i).addEventListener('click', () => showTab(i));
+      $('stonePresetSel').addEventListener('change', (e) => {
+        const s = state.stones[parseInt(e.target.value, 10)];
+        if (s) { $('stoneItemName').value = s.n; $('stoneUnitType').value = s.u; $('stonePrice').value = s.p; updateStoneLinePreview(); }
+      });
+      ['stoneUnitType', 'stoneQty', 'stoneLength', 'stoneWidth', 'stonePrice', 'stoneWorkPrice', 'selStoneWork', 'stoneCurrency'].forEach((id) => $(id).addEventListener('input', () => { updateStoneLinePreview(); renderStoneInvoice(true); }));
+      $('btnAddStoneRow').addEventListener('click', () => {
+        const name = ($('stoneItemName').value || '').trim();
+        if (!name) { showNotice('أدخل اسم صنف الحجر.', true); return; }
+        const sw = getSelectedStoneWork();
+        const extraWork = Math.max(0, parseFloat($('stoneWorkPrice').value) || 0);
+        state.stoneRows.push({
+          name,
+          workName: extraWork > 0 ? `${sw.n} + إضافي` : sw.n,
+          unit: $('stoneUnitType').value,
+          qty: parseInt($('stoneQty').value, 10) || 1,
+          len: parseFloat($('stoneLength').value) || 0,
+          wid: parseFloat($('stoneWidth').value) || 0,
+          price: parseFloat($('stonePrice').value) || 0,
+          workPrice: (parseFloat(sw.p) || 0) + extraWork,
+        });
+        renderStoneInvoice(true);
+      });
+      $('stoneRowsBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-st-del]');
+        if (btn) { state.stoneRows.splice(parseInt(btn.getAttribute('data-st-del'), 10), 1); renderStoneInvoice(true); }
+      });
+      $('btnClearStoneRows').addEventListener('click', () => { state.stoneRows = []; renderStoneInvoice(true); });
+      $('btnCopyStoneInv').addEventListener('click', () => copyTextToClipboard(buildStoneInvoiceText(), 'تم نسخ فاتورة الحجر.'));
+      $('btnPrintStoneInv').addEventListener('click', () => printSinglePageCard('stoneInvoiceCard', 'print-stone'));
+      $('btnSaveStoneToLedger').addEventListener('click', () => {
+        const info = renderStoneInvoice(false);
+        if (!state.stoneRows.length) return;
+        const invNo = $('stInvNo').value || 'ST-1001';
+        const customer = $('stCustName').value || 'زبون نقدي';
+        state.invoices.unshift({ id: 'st_' + Date.now(), type: 'stone', invNo, customer, phone: $('stCustPhone').value, date: $('stInvDate').value || todayISO(), total: info.grandTotal, currency: info.cur, pays: info.paidFirst > 0 ? [info.paidFirst] : [] });
+        if (info.paidFirst > 0) recordCashTransaction('in', 'مقبوضات فاتورة مبيعات', info.paidFirst, info.cur, customer, `دفعة مقدمة حجر (${invNo})`, todayISO(), true);
+        renderCustomerLedger(); saveToStorage(true); showNotice('تم حفظ فاتورة الحجر.');
+      });
+
+      $('btnShapeL').addEventListener('click', () => setShape('L', false, true));
+      $('btnShapeI').addEventListener('click', () => setShape('I', false, true));
+      ['len1', 'len2', 'sinkCurrency', 'selGranite', 'selWork', 'selSkirt', 'selWall', 'inpLegs', 'chkBase', 'chkCut', 'chkSink', 'inpSinkPrice', 'invCustomer', 'invCustPhone', 'invDate', 'invNumber', 'invPaidFirst'].forEach((id) => $(id).addEventListener('input', () => { calcSink(true); renderExtras(); }));
+      $('inpStands').addEventListener('input', () => { state.manualStands = true; calcSink(true); });
+      $('btnAddEx').addEventListener('click', () => { const n = $('exName').value.trim(), p = parseFloat($('exPrice').value); if (!n || !p) return; state.extras.push({ n, p }); $('exName').value = ''; $('exPrice').value = ''; renderExtras(); calcSink(true); });
+      $('exList').addEventListener('click', (e) => { const btn = e.target.closest('[data-dex]'); if (btn) { state.extras.splice(parseInt(btn.getAttribute('data-dex'), 10), 1); renderExtras(); calcSink(true); } });
+      $('btnPrintSinkInv').addEventListener('click', () => printSinglePageCard('sinkInvoiceCard', 'print-sink'));
+      $('btnSaveSinkToLedger').addEventListener('click', () => {
+        const info = calcSink(false);
+        const invNo = $('invNumber').value || 'GR-1001';
+        const customer = $('invCustomer').value || 'زبون نقدي';
+        state.invoices.unshift({ id: 'gr_' + Date.now(), type: 'sink', invNo, customer, phone: $('invCustPhone').value, date: $('invDate').value || todayISO(), total: info.grandTotal, currency: info.cur, pays: info.paidFirst > 0 ? [info.paidFirst] : [] });
+        if (info.paidFirst > 0) recordCashTransaction('in', 'مقبوضات فاتورة مبيعات', info.paidFirst, info.cur, customer, `دفعة مجلى (${invNo})`, todayISO(), true);
+        renderCustomerLedger(); saveToStorage(true); showNotice('تم حفظ فاتورة المجلى.');
+      });
+
+      ['convDir', 'convAmount', 'convRate'].forEach((id) => $(id).addEventListener('input', calcConv));
+      $('btnRecordConv').addEventListener('click', () => {
+        const dir = $('convDir').value, amt = parseFloat($('convAmount').value) || 0, rate = parseFloat($('convRate').value) || 0;
+        if (amt <= 0 || rate <= 0) { showNotice('أدخل المبلغ وسعر الصرف.', true); return; }
+        if (dir === 'usd_to_syp') {
+          recordCashTransaction('out', 'تصريف عملة', amt, 'USD', 'الصندوق', `تحويل إلى سوري بسعر ${rate}`, todayISO(), true);
+          recordCashTransaction('in', 'تصريف عملة', amt * rate, 'SYP', 'الصندوق', `ناتج تحويل ${amt}$ بسعر ${rate}`, todayISO(), true);
+        } else {
+          recordCashTransaction('out', 'تصريف عملة', amt, 'SYP', 'الصندوق', `تحويل إلى دولار بسعر ${rate}`, todayISO(), true);
+          recordCashTransaction('in', 'تصريف عملة', amt / rate, 'USD', 'الصندوق', `ناتج تحويل ${amt} ل.س بسعر ${rate}`, todayISO(), true);
+        }
+        saveToStorage(true); showNotice('تم ترحيل التحويل إلى الصندوق.');
+      });
+
+      $('cashDir').addEventListener('change', populateCashCategories);
+      $('cashFilter').addEventListener('change', renderCashBox);
+      $('btnAddCashTx').addEventListener('click', () => {
+        const amt = parseFloat($('cashAmount').value);
+        if (!amt || amt <= 0) { showNotice('أدخل مبلغاً صحيحاً.', true); return; }
+        recordCashTransaction($('cashDir').value, $('cashCategory').value, amt, $('cashCurrency').value, $('cashParty').value, $('cashNote').value, $('cashDate').value, false);
+        $('cashAmount').value = ''; $('cashNote').value = ''; saveToStorage(true);
+      });
+      $('cashTxList').addEventListener('click', (e) => { const btn = e.target.closest('[data-del-tx]'); if (btn) { state.cashTxs.splice(parseInt(btn.getAttribute('data-del-tx'), 10), 1); renderCashBox(); saveToStorage(true); } });
+
+      $('ledSearchInput').addEventListener('input', renderCustomerLedger);
+      $('ledFilterType').addEventListener('change', renderCustomerLedger);
+      $('custLedgerList').addEventListener('click', (e) => {
+        const pBtn = e.target.closest('[data-led-pay]');
+        if (pBtn) {
+          const i = parseInt(pBtn.getAttribute('data-led-pay'), 10), v = parseFloat($('custPayInp_' + i).value);
+          if (v > 0 && state.invoices[i]) { state.invoices[i].pays.push(v); recordCashTransaction('in', 'مقبوضات فاتورة مبيعات', v, state.invoices[i].currency || 'USD', state.invoices[i].customer, `دفعة قسط (${state.invoices[i].invNo})`, todayISO(), true); renderCustomerLedger(); saveToStorage(true); }
+        }
+        const dBtn = e.target.closest('[data-led-del]');
+        if (dBtn) { state.invoices.splice(parseInt(dBtn.getAttribute('data-led-del'), 10), 1); renderCustomerLedger(); saveToStorage(true); }
+      });
+
+      $('btnAddInc').addEventListener('click', () => {
+        const tot = parseFloat($('incTotal').value) || 0, p1 = parseFloat($('incPay1').value) || 0, cur = $('incCurrency').value;
+        if (tot <= 0) return;
+        state.incoming.unshift({ cat: $('incCategory').value, g: $('incGoods').value, c: $('incCenter').value, tot, currency: cur, pays: p1 > 0 ? [p1] : [] });
+        if (p1 > 0) recordCashTransaction('out', 'دفعة لمورد بضاعة', p1, cur, $('incCenter').value, `دفعة أولى (${$('incGoods').value})`, todayISO(), true);
+        renderIncoming(); saveToStorage(true);
+      });
+      $('incList').addEventListener('click', (e) => {
+        const pBtn = e.target.closest('[data-pay]');
+        if (pBtn) {
+          const i = parseInt(pBtn.getAttribute('data-pay'), 10), v = parseFloat($('payInp_' + i).value);
+          if (v > 0 && state.incoming[i]) { state.incoming[i].pays.push(v); recordCashTransaction('out', 'دفعة لمورد بضاعة', v, state.incoming[i].currency || 'USD', state.incoming[i].c, `دفعة (${state.incoming[i].g})`, todayISO(), true); renderIncoming(); saveToStorage(true); }
+        }
+        const dBtn = e.target.closest('[data-dinc]');
+        if (dBtn) { state.incoming.splice(parseInt(dBtn.getAttribute('data-dinc'), 10), 1); renderIncoming(); saveToStorage(true); }
+      });
+
+      $('btnAddS').addEventListener('click', () => { const n = $('newSName').value.trim(), p = parseFloat($('newSPrice').value) || 0; if (!n) return; state.stones.push({ n, u: $('newSUnit').value, p }); $('newSName').value = ''; $('newSPrice').value = ''; refreshAllSelects(); saveToStorage(true); });
+      $('btnAddSW').addEventListener('click', () => { const n = $('newSWName').value.trim(), p = parseFloat($('newSWPrice').value) || 0; if (!n) return; state.stoneWorks.push({ n, p }); $('newSWName').value = ''; $('newSWPrice').value = ''; refreshAllSelects(); saveToStorage(true); });
+      $('btnAddG').addEventListener('click', () => { const n = $('newGName').value.trim(), p = parseFloat($('newGPrice').value) || 0; if (!n) return; state.granites.push({ n, p }); $('newGName').value = ''; $('newGPrice').value = ''; refreshAllSelects(); saveToStorage(true); });
+      $('btnAddW').addEventListener('click', () => { const n = $('newWName').value.trim(), p = parseFloat($('newWPrice').value) || 0; if (!n) return; state.works.push({ n, p }); $('newWName').value = ''; $('newWPrice').value = ''; refreshAllSelects(); saveToStorage(true); });
+      $('sList').addEventListener('click', (e) => { const b = e.target.closest('[data-ds]'); if (b) { state.stones.splice(parseInt(b.getAttribute('data-ds'), 10), 1); refreshAllSelects(); saveToStorage(true); } });
+      $('swList').addEventListener('click', (e) => { const b = e.target.closest('[data-dsw]'); if (b) { state.stoneWorks.splice(parseInt(b.getAttribute('data-dsw'), 10), 1); refreshAllSelects(); saveToStorage(true); } });
+      $('gList').addEventListener('click', (e) => { const b = e.target.closest('[data-dg]'); if (b) { state.granites.splice(parseInt(b.getAttribute('data-dg'), 10), 1); refreshAllSelects(); saveToStorage(true); } });
+      $('wList').addEventListener('click', (e) => { const b = e.target.closest('[data-dw]'); if (b) { state.works.splice(parseInt(b.getAttribute('data-dw'), 10), 1); refreshAllSelects(); saveToStorage(true); } });
+
+      $('btnSaveCloudCfg').addEventListener('click', () => { state.cloud.url = $('gsWebAppUrl').value.trim(); state.cloud.token = $('gsSecretToken').value.trim(); state.cloud.autoSync = $('gsAutoSync').checked; saveCloudConfig(); showNotice('تم حفظ الإعدادات.'); });
+      $('btnPushCloud').addEventListener('click', () => pushSnapshotToGmail(false));
+      $('btnPullCloud').addEventListener('click', () => pullSnapshotFromGmail());
+      $('btnExportJson').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(getSnapshot(), null, 2)], { type: 'application/json' })); a.download = `maskana-backup-${todayISO()}.json`; a.click(); });
+      $('btnImportJson').addEventListener('click', () => $('fileImportJson').click());
+      $('fileImportJson').addEventListener('change', (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { applySnapshot(JSON.parse(ev.target.result)); saveToStorage(true); showNotice('تم الاستيراد.'); }; r.readAsText(f); });
+      $('btnResetDefaults').addEventListener('click', () => { state.granites = DEFAULT_GRANITES.map((x) => ({ ...x })); state.works = DEFAULT_WORKS.map((x) => ({ ...x })); state.stoneWorks = DEFAULT_STONE_WORKS.map((x) => ({ ...x })); state.stones = DEFAULT_STONES.map((x) => ({ ...x })); refreshAllSelects(); calcSink(true); });
+
+      $('stInvDate').value = todayISO(); $('invDate').value = todayISO(); $('cashDate').value = todayISO();
+      populateCashCategories(); loadCloudConfig();
+      if (!loadFromStorage()) { refreshAllSelects(); updateStoneLinePreview(); renderStoneInvoice(false); renderExtras(); calcSink(false); renderCashBox(); renderCustomerLedger(); renderIncoming(); }
+    })();
+  </script>
+</body>
+</html>
